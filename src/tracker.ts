@@ -1,15 +1,22 @@
 import { cacheFirst } from "@dmytromykhailiuk/cache-request";
 import { NetworkConnection } from "@dmytromykhailiuk/network-connection";
 import { checkAssets, loadAssets } from "./internal/assets";
+import { resetCacheDiffSupport } from "./internal/cache-diff";
 import { deleteAllCaches } from "./internal/caches";
 import {
   delay,
   hasServiceWorker,
+  hasServiceWorkerController,
   hasWindow,
   normalizeDeploymentPath,
   readOfflineGlobalConfig,
+  readReadyHint,
+  writeReadyHint,
 } from "./internal/environment";
-import { isNetworkConnectionInitialized, isNetworkOnline } from "./internal/network";
+import {
+  isNetworkConnectionInitialized,
+  isNetworkOnline,
+} from "./internal/network";
 import type {
   OfflineStatus,
   OfflineTrackerListener,
@@ -45,6 +52,7 @@ const DEFAULT_SW_SETTLE_DELAY = 1000;
 const DEFAULT_RETRY_DELAY = 2500;
 const DEFAULT_RECONNECT_SETTLE_DELAY = 250;
 
+
 // Client-side cache-first bucket for critical-assets.json. The generated
 // worker has no branch for the list, so this cache is what lets a repeat
 // visit that starts offline initialize at all. Invalidation is external:
@@ -52,7 +60,10 @@ const DEFAULT_RECONNECT_SETTLE_DELAY = 250;
 // a new build, so the next fetch is a fresh one.
 const CRITICAL_ASSETS_CACHE_NAME = "offline-critical-assets";
 
-const assertPositiveNumber = (value: number | undefined, name: string): void => {
+const assertPositiveNumber = (
+  value: number | undefined,
+  name: string
+): void => {
   if (value === undefined) return;
   if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) {
     throw new Error(`[offline] "${name}" must be a positive finite number`);
@@ -80,7 +91,9 @@ const assertBoolean = (value: unknown, name: string): void => {
   }
 };
 
-const mergeUnique = (a: string[], b: string[]): string[] => [...new Set([...a, ...b])];
+const mergeUnique = (a: string[], b: string[]): string[] => [
+  ...new Set([...a, ...b]),
+];
 
 /**
  * Tracks whether the app has everything cached to work fully offline.
@@ -104,6 +117,7 @@ export class OfflineTracker {
   private static criticalLoaded = false;
   private static lazyLoaded = false;
   private static ready = false;
+  private static hintReady = false;
   private static readonly notCachedCritical = new Set<string>();
   private static readonly notCachedLazy = new Set<string>();
 
@@ -127,7 +141,9 @@ export class OfflineTracker {
 
   private constructor() {
     // `private` stops TypeScript; the throw stops plain JavaScript.
-    throw new Error("[offline] OfflineTracker is not constructable — use its static members");
+    throw new Error(
+      "[offline] OfflineTracker is not constructable — use its static members"
+    );
   }
 
   /**
@@ -153,6 +169,27 @@ export class OfflineTracker {
   }
 
   /**
+   * Whether the app was offline-ready when the previous session ended — a
+   * hint remembered in `localStorage`, read once at {@link init}, so the UI
+   * has something better than "not ready" to show in the moment before the
+   * first cache check answers.
+   *
+   * **Not a substitute for {@link isOfflineReady}.** The browser can evict
+   * Cache Storage on its own (quota pressure, Safari's 7-day rule, a
+   * selective "clear cached files"), and a new deployment wipes the caches
+   * from the injected bootstrap, so this can read `true` over an empty cache.
+   * Never use it to decide that the app may go offline — use it to pick the
+   * initial UI state and let {@link subscribe} correct it moments later.
+   *
+   * Always `false` when initialized with `disabled: true`. Throws before
+   * {@link init}.
+   */
+  static get wasOfflineReadyLastSession(): boolean {
+    OfflineTracker.assertInitialized("wasOfflineReadyLastSession");
+    return OfflineTracker.hintReady;
+  }
+
+  /**
    * Verify the `NetworkConnection` precondition, resolve options, wire the
    * `controllerchange` re-track and the reconnect auto-stabilization, then
    * fetch `critical-assets.json` (retried until an ok response arrives;
@@ -175,7 +212,7 @@ export class OfflineTracker {
   static init(options: OfflineTrackerOptions = {}): void {
     if (OfflineTracker.initialized) {
       throw new Error(
-        "[offline] already initialized — call reInit() to restart tracking, or destroy() to reconfigure",
+        "[offline] already initialized — call reInit() to restart tracking, or destroy() to reconfigure"
       );
     }
     assertBoolean(options.disabled, "disabled");
@@ -185,8 +222,14 @@ export class OfflineTracker {
     assertPositiveNumber(options.swSettleDelay, "swSettleDelay");
     assertPositiveNumber(options.retryDelay, "retryDelay");
     assertPositiveNumber(options.reconnectSettleDelay, "reconnectSettleDelay");
-    assertStringArray(options.additionalCriticalAssets, "additionalCriticalAssets");
-    assertStringArray(options.additionalLazyLoadAssets, "additionalLazyLoadAssets");
+    assertStringArray(
+      options.additionalCriticalAssets,
+      "additionalCriticalAssets"
+    );
+    assertStringArray(
+      options.additionalLazyLoadAssets,
+      "additionalLazyLoadAssets"
+    );
 
     // The disabled path skips even the NetworkConnection precondition — a dev
     // environment has no offline layer to track and may not have a
@@ -211,15 +254,18 @@ export class OfflineTracker {
 
     if (!isNetworkConnectionInitialized()) {
       throw new Error(
-        "[offline] NetworkConnection.init() must be called before OfflineTracker.init()",
+        "[offline] NetworkConnection.init() must be called before OfflineTracker.init()"
       );
     }
 
     // The deployment path has one source of truth: the global the CLI
     // injected into index.html at build time.
-    const deploymentPath = normalizeDeploymentPath(readOfflineGlobalConfig()?.deploymentPath ?? "");
+    const deploymentPath = normalizeDeploymentPath(
+      readOfflineGlobalConfig()?.deploymentPath ?? ""
+    );
     const origin = hasWindow() ? window.location.origin : "";
-    const modifyRequestHeaders = options.modifyRequestHeaders ?? ((headers) => headers);
+    const modifyRequestHeaders =
+      options.modifyRequestHeaders ?? ((headers) => headers);
     OfflineTracker.opts = {
       disabled: false,
       deploymentPath,
@@ -235,9 +281,11 @@ export class OfflineTracker {
       shouldStabilize: options.shouldStabilize ?? (() => true),
       swSettleDelay: options.swSettleDelay ?? DEFAULT_SW_SETTLE_DELAY,
       retryDelay: options.retryDelay ?? DEFAULT_RETRY_DELAY,
-      reconnectSettleDelay: options.reconnectSettleDelay ?? DEFAULT_RECONNECT_SETTLE_DELAY,
+      reconnectSettleDelay:
+        options.reconnectSettleDelay ?? DEFAULT_RECONNECT_SETTLE_DELAY,
     };
     OfflineTracker.initialized = true;
+    OfflineTracker.hintReady = readReadyHint();
     OfflineTracker.lastAdditional = {
       additionalCriticalAssets: options.additionalCriticalAssets ?? [],
       additionalLazyLoadAssets: options.additionalLazyLoadAssets ?? [],
@@ -252,20 +300,23 @@ export class OfflineTracker {
       };
       navigator.serviceWorker.addEventListener(
         "controllerchange",
-        OfflineTracker.controllerChangeHandler,
+        OfflineTracker.controllerChangeHandler
       );
     }
 
     // subscribe() over an afterOnlineBack() loop: it only fires on changes —
     // so `true` here *is* the offline → online edge — and its unsubscribe
     // gives destroy() a deterministic teardown with no dangling waiter.
-    OfflineTracker.unsubscribeNetwork = NetworkConnection.subscribe((isOnline) => {
-      if (!isOnline || OfflineTracker.ready) return;
-      if (!OfflineTracker.opts || !OfflineTracker.opts.shouldStabilize()) return;
-      OfflineTracker.stabilizeCaching().catch((error) => {
-        console.error("[offline] automatic stabilizeCaching() failed", error);
-      });
-    });
+    OfflineTracker.unsubscribeNetwork = NetworkConnection.subscribe(
+      (isOnline) => {
+        if (!isOnline || OfflineTracker.ready) return;
+        if (!OfflineTracker.opts || !OfflineTracker.opts.shouldStabilize())
+          return;
+        OfflineTracker.stabilizeCaching().catch((error) => {
+          console.error("[offline] automatic stabilizeCaching() failed", error);
+        });
+      }
+    );
 
     OfflineTracker.listFetched = OfflineTracker.fetchCriticalList(myGeneration);
     void OfflineTracker.startTracking();
@@ -284,8 +335,14 @@ export class OfflineTracker {
    */
   static reInit(options: OfflineTrackerReInitOptions = {}): void {
     OfflineTracker.assertInitialized("reInit()");
-    assertStringArray(options.additionalCriticalAssets, "additionalCriticalAssets");
-    assertStringArray(options.additionalLazyLoadAssets, "additionalLazyLoadAssets");
+    assertStringArray(
+      options.additionalCriticalAssets,
+      "additionalCriticalAssets"
+    );
+    assertStringArray(
+      options.additionalLazyLoadAssets,
+      "additionalLazyLoadAssets"
+    );
     const opts = OfflineTracker.opts as ResolvedOptions;
     if (opts.disabled) return;
     const previous = OfflineTracker.lastAdditional ?? {
@@ -295,11 +352,11 @@ export class OfflineTracker {
     OfflineTracker.lastAdditional = {
       additionalCriticalAssets: mergeUnique(
         previous.additionalCriticalAssets,
-        options.additionalCriticalAssets ?? [],
+        options.additionalCriticalAssets ?? []
       ),
       additionalLazyLoadAssets: mergeUnique(
         previous.additionalLazyLoadAssets,
-        options.additionalLazyLoadAssets ?? [],
+        options.additionalLazyLoadAssets ?? []
       ),
     };
     void OfflineTracker.startTracking();
@@ -327,7 +384,9 @@ export class OfflineTracker {
     if (OfflineTracker.opts?.disabled) return;
     const deploymentPath = OfflineTracker.opts
       ? OfflineTracker.opts.deploymentPath
-      : normalizeDeploymentPath(readOfflineGlobalConfig()?.deploymentPath ?? "");
+      : normalizeDeploymentPath(
+          readOfflineGlobalConfig()?.deploymentPath ?? ""
+        );
     const url = `${window.location.origin}${deploymentPath}/sw-min.js`;
     const register = async (): Promise<void> => {
       await navigator.serviceWorker.register(url, { updateViaCache: "none" });
@@ -358,7 +417,8 @@ export class OfflineTracker {
       additionalLazyLoadAssets: [],
     };
     const myEpoch = ++OfflineTracker.epoch;
-    const alive = (): boolean => OfflineTracker.initialized && myEpoch === OfflineTracker.epoch;
+    const alive = (): boolean =>
+      OfflineTracker.initialized && myEpoch === OfflineTracker.epoch;
 
     OfflineTracker.setCriticalLoaded(false);
     OfflineTracker.setLazyLoaded(false);
@@ -368,26 +428,35 @@ export class OfflineTracker {
     await OfflineTracker.listFetched;
     if (!alive()) return;
 
-    const critical = [...OfflineTracker.criticalList, ...additional.additionalCriticalAssets].map(
-      opts.mapAssetUrl,
-    );
+    const critical = [
+      ...OfflineTracker.criticalList,
+      ...additional.additionalCriticalAssets,
+    ].map(opts.mapAssetUrl);
     const lazy = additional.additionalLazyLoadAssets.map(opts.mapAssetUrl);
+    let criticalCached = critical.length === 0;
+    let lazyCached = lazy.length === 0;
 
-    // First pass: everything may already be cached from a previous session.
-    const criticalCached = await checkAssets(
-      critical,
-      OfflineTracker.notCachedCritical,
-      opts.fetchFn,
-    );
-    if (!alive()) return;
-    const lazyCached = await checkAssets(lazy, OfflineTracker.notCachedLazy, opts.fetchFn);
-    if (!alive()) return;
-    if (criticalCached) OfflineTracker.setCriticalLoaded(true);
-    if (lazyCached) OfflineTracker.setLazyLoaded(true);
-    if (criticalCached && lazyCached) return;
+    if (hasServiceWorkerController()) {
+      const criticalCached = await checkAssets(
+        critical,
+        OfflineTracker.notCachedCritical,
+        opts.fetchFn
+      );
+      if (!alive()) return;
+      lazyCached = await checkAssets(
+        lazy,
+        OfflineTracker.notCachedLazy,
+        opts.fetchFn
+      );
+      if (!alive()) return;
+      if (criticalCached) OfflineTracker.setCriticalLoaded(true);
+      if (lazyCached) OfflineTracker.setLazyLoaded(true);
+      if (criticalCached && lazyCached) return;
+    } else {
+      critical.forEach((asset) => OfflineTracker.notCachedCritical.add(asset));
+      lazy.forEach((asset) => OfflineTracker.notCachedLazy.add(asset));
+    }
 
-    // Loading goes through the worker's fetch handler, so wait for a worker
-    // and give a fresh one a moment to take over the page.
     if (hasServiceWorker()) {
       await navigator.serviceWorker.ready;
       if (!alive()) return;
@@ -397,14 +466,22 @@ export class OfflineTracker {
 
     if (!lazyCached) {
       // Background on purpose: lazy assets gate the status, not this promise.
-      void OfflineTracker.runLoadLoop(OfflineTracker.notCachedLazy, alive, (done) => {
-        if (done) OfflineTracker.setLazyLoaded(true);
-      });
+      void OfflineTracker.runLoadLoop(
+        OfflineTracker.notCachedLazy,
+        alive,
+        (done) => {
+          if (done) OfflineTracker.setLazyLoaded(true);
+        }
+      );
     }
     if (!criticalCached) {
-      await OfflineTracker.runLoadLoop(OfflineTracker.notCachedCritical, alive, (done) => {
-        if (done) OfflineTracker.setCriticalLoaded(true);
-      });
+      await OfflineTracker.runLoadLoop(
+        OfflineTracker.notCachedCritical,
+        alive,
+        (done) => {
+          if (done) OfflineTracker.setCriticalLoaded(true);
+        }
+      );
     }
   }
 
@@ -418,7 +495,9 @@ export class OfflineTracker {
    * still run). Subscribing and unsubscribing from inside a listener is
    * safe. {@link destroy} drops every subscription without a final call.
    */
-  static subscribe(listener: OfflineTrackerListener): OfflineTrackerUnsubscribe {
+  static subscribe(
+    listener: OfflineTrackerListener
+  ): OfflineTrackerUnsubscribe {
     OfflineTracker.assertInitialized("subscribe()");
     if (typeof listener !== "function") {
       throw new Error("[offline] subscribe() needs a function");
@@ -462,7 +541,20 @@ export class OfflineTracker {
     const opts = OfflineTracker.opts as ResolvedOptions;
     // Disabled (dev): the cache state is not this library's to repair.
     if (opts.disabled) return;
-    const registration = await navigator.serviceWorker.getRegistration().catch(() => undefined);
+    const registration = await navigator.serviceWorker
+      .getRegistration()
+      .catch(() => undefined);
+    // A worker still installing or waiting is not a broken state — it will
+    // activate, claim the page and restart tracking through `controllerchange`.
+    // Wiping the caches and reloading here would throw away a cache mid-warm
+    // on a first visit that is about to be controlled anyway.
+    if (
+      registration &&
+      !registration.active &&
+      (registration.installing ?? registration.waiting)
+    ) {
+      return;
+    }
     if (!navigator.serviceWorker.controller || !registration?.active) {
       await deleteAllCaches();
       if (hasWindow()) window.location.reload();
@@ -481,14 +573,15 @@ export class OfflineTracker {
     const criticalCached = await checkAssets(
       [...OfflineTracker.notCachedCritical],
       OfflineTracker.notCachedCritical,
-      opts.fetchFn,
+      opts.fetchFn
     );
     const lazyCached = await checkAssets(
       [...OfflineTracker.notCachedLazy],
       OfflineTracker.notCachedLazy,
-      opts.fetchFn,
+      opts.fetchFn
     );
-    if (hadPendingCritical && criticalCached) OfflineTracker.setCriticalLoaded(true);
+    if (hadPendingCritical && criticalCached)
+      OfflineTracker.setCriticalLoaded(true);
     if (hadPendingLazy && lazyCached) OfflineTracker.setLazyLoaded(true);
   }
 
@@ -506,19 +599,26 @@ export class OfflineTracker {
     if (OfflineTracker.controllerChangeHandler !== null && hasServiceWorker()) {
       navigator.serviceWorker.removeEventListener(
         "controllerchange",
-        OfflineTracker.controllerChangeHandler,
+        OfflineTracker.controllerChangeHandler
       );
     }
     OfflineTracker.controllerChangeHandler = null;
     OfflineTracker.unsubscribeNetwork?.();
     OfflineTracker.unsubscribeNetwork = null;
-    const error = new Error("[offline] destroyed while waiting to become offline-ready");
-    for (const waiter of OfflineTracker.readyWaiters.splice(0)) waiter.reject(error);
+    const error = new Error(
+      "[offline] destroyed while waiting to become offline-ready"
+    );
+    for (const waiter of OfflineTracker.readyWaiters.splice(0))
+      waiter.reject(error);
     // Detach every listener without a final call: the reset below is
     // teardown, not an observation of the cache.
     for (const subscription of OfflineTracker.subscriptions.splice(0)) {
       subscription.active = false;
     }
+    // The stored hint survives: it describes the past session, not this
+    // instance. Only the in-memory copy goes.
+    OfflineTracker.hintReady = false;
+    resetCacheDiffSupport();
     OfflineTracker.criticalLoaded = false;
     OfflineTracker.lazyLoaded = false;
     OfflineTracker.ready = false;
@@ -533,7 +633,9 @@ export class OfflineTracker {
 
   private static assertInitialized(member: string): void {
     if (!OfflineTracker.initialized) {
-      throw new Error(`[offline] OfflineTracker.init() must be called before using ${member}`);
+      throw new Error(
+        `[offline] OfflineTracker.init() must be called before using ${member}`
+      );
     }
   }
 
@@ -566,7 +668,7 @@ export class OfflineTracker {
               headers: { "Cache-Control": "no-cache" },
               cache: "no-store",
             }),
-          { cacheName: CRITICAL_ASSETS_CACHE_NAME },
+          { cacheName: CRITICAL_ASSETS_CACHE_NAME }
         );
         if (!alive()) return;
         if (response.ok) {
@@ -606,7 +708,7 @@ export class OfflineTracker {
   private static async runLoadLoop(
     notCached: Set<string>,
     alive: () => boolean,
-    onDone: (done: boolean) => void,
+    onDone: (done: boolean) => void
   ): Promise<void> {
     const opts = OfflineTracker.opts as ResolvedOptions;
     await loadAssets([...notCached], opts.fetchFn);
@@ -648,10 +750,13 @@ export class OfflineTracker {
     const next = OfflineTracker.criticalLoaded && OfflineTracker.lazyLoaded;
     if (next === OfflineTracker.ready) return;
     OfflineTracker.ready = next;
+    // Persisted for the next session only — never read back into `ready`.
+    if (!OfflineTracker.opts?.disabled) writeReadyHint(next);
     if (next) {
       // Splice before resolving: a waiter that immediately re-awaits must
       // land in the fresh array, not the one being flushed.
-      for (const waiter of OfflineTracker.readyWaiters.splice(0)) waiter.resolve();
+      for (const waiter of OfflineTracker.readyWaiters.splice(0))
+        waiter.resolve();
     }
     OfflineTracker.notify(next);
   }

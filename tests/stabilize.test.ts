@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { OfflineTracker } from "../src/index";
 import {
   cleanup,
+  flushAsync,
   goOffline,
   goOnline,
   initTracker,
@@ -47,7 +48,11 @@ describe("stabilizeCaching()", () => {
     const reload = stubLocationReload();
     env.criticalList = [];
     initTracker();
-    await waitForReady();
+    // No waitForReady() here: with no controller the tracker cannot report on
+    // the cache at all, so it stays truthfully all-false — that unhealthy
+    // state is exactly what stabilizeCaching() is asked to repair below.
+    await flushAsync();
+    expect(OfflineTracker.isOfflineReady).toBe(false);
     await OfflineTracker.stabilizeCaching();
     expect(cachesState.deleted).toEqual(["custom-index-cache", "assets-cache"]);
     expect(reload).toHaveBeenCalledTimes(1);

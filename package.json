@@ -1,6 +1,6 @@
 {
   "name": "@dmytromykhailiuk/offline",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Full offline mode for SPAs: a post-build CLI that generates a service worker and precache manifest, plus a promise-based OfflineTracker that reports when the app is ready to work offline.",
   "type": "module",
   "sideEffects": false,
@@ -35,7 +35,10 @@
     "promise",
     "ssr-safe"
   ],
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",

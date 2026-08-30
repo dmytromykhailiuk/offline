@@ -110,6 +110,7 @@ class OfflineTracker {
   static registerServiceWorker(): void; // no args, callable any time
   static get status(): OfflineStatus;
   static get isOfflineReady(): boolean;
+  static get wasOfflineReadyLastSession(): boolean; // persisted hint, not the truth
   static subscribe(
     listener: (isOfflineReady: boolean) => void
   ): OfflineTrackerUnsubscribe;
@@ -149,17 +150,57 @@ automatically.
 
 `stabilizeCaching()` — the repair path. No controlling worker → every cache is deleted and the
 page reloads; healthy worker → one load-and-recheck round for the still-missing assets. Runs
-automatically on reconnect while not ready (gated by `shouldStabilize`).
+automatically on reconnect while not ready (gated by `shouldStabilize`). A worker that is merely
+still installing is left alone — it is about to claim the page and restart tracking by itself.
+
+## Readiness needs a controlling worker
+
+Every cache answer comes from the service worker, so nothing is reported as cached until one
+**controls the page** — `navigator.serviceWorker.controller`. Uncontrolled, an `X-Cache-Only`
+request is a plain network GET that the server answers with `200`, which would read as a full
+cache over an empty one. So on a first-ever visit the status stays all-`false` until the freshly
+registered worker activates, calls `clients.claim()` and fires `controllerchange`, which restarts
+tracking; on a repeat visit the page is controlled from the navigation onward and the first check
+already answers. A page that stays uncontrolled — `registerServiceWorker()` never called, or no
+service worker support (non-secure context) — reports `false` forever, and says so once in the
+console.
+
+## `wasOfflineReadyLastSession` — a hint, never a permission
+
+Readiness is remembered in `localStorage` between sessions and read back once at `init()`, so the
+UI has something better than "not ready" to paint in the moment before the first cache check
+answers.
+
+It is deliberately **not** wired into anything else: it never seeds `isOfflineReady`, never
+appears in `status`, never resolves `whenOfflineReady()` and never fires `subscribe()`. The
+browser can evict Cache Storage on its own — quota pressure, Safari's 7-day rule, a selective
+"clear cached files" — while `localStorage` survives, so this flag can read `true` over an empty
+cache. Use it to pick the initial UI state and let the real check correct it moments later; never
+to decide the app may go offline. It is always `false` when initialized with `disabled: true`,
+and the injected bootstrap drops it together with the caches on a new build.
+
+```ts
+OfflineTracker.init({ disabled: import.meta.env.DEV });
+// Paint straight away instead of flashing a spinner on every reload…
+splash.hidden = OfflineTracker.wasOfflineReadyLastSession;
+// …then correct it the moment the cache has actually answered.
+OfflineTracker.subscribe((isReady) => {
+  splash.hidden = isReady;
+});
+```
 
 ## The generated worker
 
 First match wins: requests with `X-Cache-Only: true` are answered from the cache or failed
-(never sent to the network — that's the tracker's probe); SPA routes are served network-first
+(never sent to the network — that's the tracker's per-asset probe); SPA routes are served network-first
 with the cached `index.html`; listed assets cache-first; `dataGroups` requests — matched by url
 prefixes and/or `criticalAssets`-style glob `patterns` — cache-first into named caches with
-optional `maxSize` eviction. The injected bootstrap fixes the `/app` → `/app/` worker
+optional `maxSize` eviction. A `message` handler answers `offline:cache-diff` with the assets that
+are missing from the caches, so the tracker can check a long list in one round-trip instead of one
+request per asset; it falls back to the per-asset probes when the worker predates the handler.
+The injected bootstrap fixes the `/app` → `/app/` worker
 scope, reloads once after a `ChunkLoadError` when the connection returns, and clears every cache
-when `build-timestamp.txt` reveals a new build.
+(and the readiness hint) when `build-timestamp.txt` reveals a new build.
 
 ## TypeScript
 

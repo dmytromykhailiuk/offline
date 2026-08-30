@@ -26,7 +26,10 @@ interface WorkerDataGroup {
  *   deployment;
  * - `dataGroups[].patterns` arrive as build-time-compiled RegExp sources;
  *   a request belongs to a group when its pathname starts with any of the
- *   group's `urls` OR matches any of its `patterns`.
+ *   group's `urls` OR matches any of its `patterns`;
+ * - a `message` handler answers `offline:cache-diff` with the assets that are
+ *   not cached, so the tracker can check a whole list in one round-trip
+ *   instead of one `X-Cache-Only` request per asset.
  */
 const WORKER_TEMPLATE = `"use strict";
 
@@ -86,6 +89,80 @@ function matchDataGroup(pathname) {
         return regexp.test(pathname);
       })
     );
+  });
+}
+
+function isSpaRoutePath(pathname) {
+  return Boolean(
+    spaRoutesPaths.some(function (spaRoutesPath) {
+      return pathname.startsWith("/" + joinPaths(deploymentPath, spaRoutesPath));
+    }) ||
+      pathname === "/" + joinPaths(deploymentPath, "") + "/" ||
+      pathname === "/" + joinPaths(deploymentPath, "") ||
+      pathname === "/" + joinPaths(deploymentPath, indexPath)
+  );
+}
+
+// Where a pathname is cached and under which key — the single answer both the
+// cache-only branch of the fetch handler and the bulk diff below rely on. A
+// null cacheName means the pathname is not something this worker caches.
+function resolveCacheTarget(pathname) {
+  if (isSpaRoutePath(pathname)) {
+    return { cacheName: INDEX_CACHE_NAME, key: "/" + joinPaths(deploymentPath, indexPath) };
+  }
+  if (allAssets.indexOf(pathname) !== -1) {
+    return { cacheName: ASSETS_CACHE_NAME, key: pathname };
+  }
+  var matchedGroup = matchDataGroup(pathname);
+  if (matchedGroup) {
+    return { cacheName: "data-group-" + matchedGroup.name, key: pathname };
+  }
+  return { cacheName: null, key: null };
+}
+
+// One cache.keys() per involved cache instead of one request per asset. The
+// client asks for this in a single message; the per-asset X-Cache-Only probes
+// remain as the fallback for workers generated before this handler existed.
+function diffCachedAssets(assets) {
+  var missing = [];
+  var byCache = {};
+  assets.forEach(function (asset) {
+    var pathname;
+    try {
+      pathname = new URL(asset, self.location.origin).pathname;
+    } catch (error) {
+      missing.push(asset);
+      return;
+    }
+    var target = resolveCacheTarget(pathname);
+    if (!target.cacheName) {
+      missing.push(asset);
+      return;
+    }
+    if (!byCache[target.cacheName]) byCache[target.cacheName] = [];
+    byCache[target.cacheName].push({ asset: asset, key: target.key });
+  });
+  return Promise.all(
+    Object.keys(byCache).map(function (cacheName) {
+      return caches
+        .open(cacheName)
+        .then(function (cache) {
+          return cache.keys();
+        })
+        .then(function (requests) {
+          // Entries are stored under a bare pathname (cache.put(pathname, ...)),
+          // so comparing pathnames reproduces what cache.match() would answer.
+          var stored = {};
+          requests.forEach(function (request) {
+            stored[new URL(request.url).pathname] = true;
+          });
+          byCache[cacheName].forEach(function (entry) {
+            if (!stored[entry.key]) missing.push(entry.asset);
+          });
+        });
+    })
+  ).then(function () {
+    return missing;
   });
 }
 
@@ -155,46 +232,45 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(self.clients.claim());
 });
 
+self.addEventListener("message", function (event) {
+  var data = event.data;
+  if (!data || data.type !== "offline:cache-diff" || !Array.isArray(data.assets)) return;
+  var port = event.ports && event.ports[0];
+  if (!port) return;
+  diffCachedAssets(data.assets)
+    .then(function (missing) {
+      port.postMessage({ type: "offline:cache-diff:result", missing: missing });
+    })
+    .catch(function () {
+      // Staying silent lets the client time out and fall back to per-asset
+      // probes — a wrong diff would be worse than a slow one.
+    });
+});
+
 self.addEventListener("fetch", function (event) {
   var url = new URL(event.request.url);
   var token = event.request.headers.get(authHeader);
   var cacheOnly = event.request.headers.get("X-Cache-Only") === "true";
-  var isSpaRoute = Boolean(
-    spaRoutesPaths.some(function (spaRoutesPath) {
-      return url.pathname.startsWith("/" + joinPaths(deploymentPath, spaRoutesPath));
-    }) ||
-      url.pathname === "/" + joinPaths(deploymentPath, "") + "/" ||
-      url.pathname === "/" + joinPaths(deploymentPath, "") ||
-      url.pathname === "/" + joinPaths(deploymentPath, indexPath),
-  );
-  var isAsset = allAssets.indexOf(url.pathname) !== -1;
-  var matchedGroup = matchDataGroup(url.pathname);
 
   if (cacheOnly) {
-    var cacheName = isSpaRoute
-      ? INDEX_CACHE_NAME
-      : isAsset
-        ? ASSETS_CACHE_NAME
-        : matchedGroup
-          ? "data-group-" + matchedGroup.name
-          : null;
-    var pathname = isSpaRoute ? "/" + joinPaths(deploymentPath, indexPath) : url.pathname;
-    event.respondWith(getRequestOnlyFromCache(cacheName, pathname));
+    var target = resolveCacheTarget(url.pathname);
+    event.respondWith(getRequestOnlyFromCache(target.cacheName, target.key));
     return;
   }
 
-  if (isSpaRoute) {
+  if (isSpaRoutePath(url.pathname)) {
     event.respondWith(
       networkFirst("/" + joinPaths(deploymentPath, indexPath), INDEX_CACHE_NAME, token),
     );
     return;
   }
 
-  if (isAsset) {
+  if (allAssets.indexOf(url.pathname) !== -1) {
     event.respondWith(cacheFirst(url.pathname, ASSETS_CACHE_NAME, token));
     return;
   }
 
+  var matchedGroup = matchDataGroup(url.pathname);
   if (matchedGroup) {
     event.respondWith(
       cacheFirst(url.pathname, "data-group-" + matchedGroup.name, token, matchedGroup.maxSize),

@@ -75,6 +75,7 @@ describe("init({ disabled: true }) — dev environments", () => {
 
   it("disabled: false behaves exactly like the default", async () => {
     const env = await setupEnv();
+    installServiceWorkerMock();
     env.criticalList = [];
     initTracker({ disabled: false });
     await waitForReady();

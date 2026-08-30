@@ -277,6 +277,11 @@ describe("runPostBuild()", () => {
     // patterns arrive as build-time-compiled regex sources.
     expect(sw).toContain("/client/themes/");
     expect(sw).toContain("silhouettes");
+    // The bulk cache-diff handler the tracker talks to, and the cache-only
+    // branch it shares its cache mapping with.
+    expect(sw).toContain("offline:cache-diff");
+    expect(sw).toContain("offline:cache-diff:result");
+    expect(sw).toContain("X-Cache-Only");
     // No unminified intermediate left behind.
     await expect(fs.access(path.join(dist, "sw.js"))).rejects.toThrow();
 

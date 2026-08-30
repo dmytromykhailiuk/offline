@@ -12,7 +12,8 @@ export const INJECT_MARKER_END = "<!-- offline-postbuild:end -->";
  * 3. arms chunk-load-error recovery: a `ChunkLoadError` while offline means
  *    a not-fully-cached build — reload once the connection returns;
  * 4. compares `build-timestamp.txt` with the remembered one and clears every
- *    cache on a new build, so the worker re-caches the new version.
+ *    cache on a new build, so the worker re-caches the new version — together
+ *    with the offline-readiness hint those caches backed.
  */
 export const buildBootstrapScript = (deploymentPath: string): string => {
   const config = JSON.stringify({ deploymentPath });
@@ -101,6 +102,11 @@ export const buildBootstrapScript = (deploymentPath: string): string => {
       } catch (error) {}
       if (lastBuildTimestamp && currentBuildTimestamp !== lastBuildTimestamp) {
         deleteNetworkCaches();
+        // The caches this hint described are gone. Key kept in sync with
+        // READY_HINT_KEY in src/internal/environment.ts.
+        try {
+          localStorage.removeItem("__OFFLINE_READY_HINT__");
+        } catch (error) {}
       }
     });
 })();`;

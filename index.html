@@ -847,27 +847,86 @@
   </head>
   <body>
     <header class="mobile-bar">
-      <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Open navigation" aria-controls="site-rail" aria-expanded="false">
-        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      <button
+        class="nav-toggle"
+        type="button"
+        id="nav-toggle"
+        aria-label="Open navigation"
+        aria-controls="site-rail"
+        aria-expanded="false"
+      >
+        <svg
+          class="icon icon-menu"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
         </svg>
-        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        <svg
+          class="icon icon-close"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M6 6l12 12M18 6 6 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
         </svg>
       </button>
       <span class="bar-brand">offline</span>
     </header>
     <div class="nav-scrim" id="nav-scrim"></div>
 
-    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch theme">
-      <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+    <button
+      class="theme-toggle"
+      type="button"
+      id="theme-toggle"
+      aria-label="Switch theme"
+    >
+      <svg
+        class="icon icon-moon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
       </svg>
-      <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <svg
+        class="icon icon-sun"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle
+          cx="12"
+          cy="12"
+          r="4.2"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
         <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2" />
-          <path d="M5.9 5.9 4.4 4.4M19.6 19.6l-1.5-1.5M18.1 5.9l1.5-1.5M4.4 19.6l1.5-1.5" />
+          <path
+            d="M5.9 5.9 4.4 4.4M19.6 19.6l-1.5-1.5M18.1 5.9l1.5-1.5M4.4 19.6l1.5-1.5"
+          />
         </g>
       </svg>
     </button>
@@ -876,10 +935,11 @@
       <div class="rail" id="site-rail">
         <div class="brand">
           <span class="brand-mark">offline</span>
-          <span class="brand-ver">1.0.1</span>
+          <span class="brand-ver">1.1.0</span>
         </div>
         <p class="brand-sub">
-          Full offline mode for SPAs. One post-build command, one tracker, plain promises.
+          Full offline mode for SPAs. One post-build command, one tracker, plain
+          promises.
         </p>
 
         <details class="toc-shell" open>
@@ -908,6 +968,7 @@
                   <li><a href="#api-reinit">reInit</a></li>
                   <li><a href="#api-register">registerServiceWorker</a></li>
                   <li><a href="#api-status">status &amp; isOfflineReady</a></li>
+                  <li><a href="#api-hint">wasOfflineReadyLastSession</a></li>
                   <li><a href="#api-subscribe">subscribe</a></li>
                   <li><a href="#api-when-ready">whenOfflineReady</a></li>
                   <li><a href="#api-stabilize">stabilizeCaching</a></li>
@@ -929,15 +990,17 @@
             places the work actually happens.
           </p>
           <p>
-            At <strong>build time</strong>, the <code>offline-postbuild</code> CLI
-            reads <code>offline.json</code>, collects your build's files, generates
-            a service worker (<code>sw-min.js</code>) with a precache manifest
-            (<code>critical-assets.json</code>) and injects a small bootstrap script
-            into <code>index.html</code>. At <strong>runtime</strong>, the
-            <code>OfflineTracker</code> class registers that worker, warms the cache
-            and answers one question precisely: <em>is this app ready to work
-            offline?</em> — as a boolean, a subscription and a promise. No rxjs, no
-            signals — plain TypeScript and promises.
+            At <strong>build time</strong>, the
+            <code>offline-postbuild</code> CLI reads <code>offline.json</code>,
+            collects your build's files, generates a service worker
+            (<code>sw-min.js</code>) with a precache manifest
+            (<code>critical-assets.json</code>) and injects a small bootstrap
+            script into <code>index.html</code>. At <strong>runtime</strong>,
+            the <code>OfflineTracker</code> class registers that worker, warms
+            the cache and answers one question precisely:
+            <em>is this app ready to work offline?</em> — as a boolean, a
+            subscription and a promise. No rxjs, no signals — plain TypeScript
+            and promises.
           </p>
           <div class="pitch">
             <span>installable PWA</span>
@@ -972,10 +1035,11 @@
             <p>
               <code>OfflineTracker</code> consumes
               <code>@dmytromykhailiuk/network-connection</code> for every
-              online/offline decision and <strong>never initializes it on its
-              own</strong> — the app owns that singleton.
-              <code>OfflineTracker.init()</code> throws immediately when
-              <code>NetworkConnection.init()</code> has not been called first.
+              online/offline decision and
+              <strong>never initializes it on its own</strong> — the app owns
+              that singleton. <code>OfflineTracker.init()</code> throws
+              immediately when <code>NetworkConnection.init()</code> has not
+              been called first.
             </p>
           </div>
         </section>
@@ -994,9 +1058,14 @@
             Three pieces: a config file next to your project, one script in the
             build pipeline, a few lines at app startup.
           </p>
-          <p><strong>1.</strong> Describe the offline layer in <code>offline.json</code>:</p>
+          <p>
+            <strong>1.</strong> Describe the offline layer in
+            <code>offline.json</code>:
+          </p>
           <div class="snippet">
-            <div class="snippet-head"><span class="snippet-lang">json</span></div>
+            <div class="snippet-head">
+              <span class="snippet-lang">json</span>
+            </div>
             <pre><code data-lang="json">{
   "name": "Client",
   "buildPath": "/dist",
@@ -1013,7 +1082,9 @@
           </div>
           <p><strong>2.</strong> Run the CLI after every build:</p>
           <div class="snippet">
-            <div class="snippet-head"><span class="snippet-lang">json</span></div>
+            <div class="snippet-head">
+              <span class="snippet-lang">json</span>
+            </div>
             <pre><code data-lang="json">{
   "scripts": {
     "postbuild": "offline-postbuild"
@@ -1022,8 +1093,8 @@
           </div>
           <p>
             <strong>3.</strong> Wire the runtime at startup — here with a
-            blocking screen while the connection is down and the app is not
-            yet ready to work offline:
+            blocking screen while the connection is down and the app is not yet
+            ready to work offline:
           </p>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">ts</span></div>
@@ -1055,9 +1126,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
               <code>critical-assets.json</code> (a client-side cache-first
               bucket via <code>@dmytromykhailiuk/cache-request</code>,
               invalidated by the bootstrap's new-build cache wipe); only on a
-              first-ever offline visit is there nothing to fall back on, so
-              the cache warms up once the connection appears. Follow the
-              progress through <code>subscribe()</code>,
+              first-ever offline visit is there nothing to fall back on, so the
+              cache warms up once the connection appears. Follow the progress
+              through <code>subscribe()</code>,
               <code>whenOfflineReady()</code> and <code>isOfflineReady</code>.
             </p>
           </div>
@@ -1086,27 +1157,31 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
           <ol>
             <li>
               <strong>The CLI</strong> walks the build directory, matches files
-              against the <code>criticalAssets</code> / <code>lazyLoadAssets</code>
+              against the <code>criticalAssets</code> /
+              <code>lazyLoadAssets</code>
               patterns and writes the resulting pathnames — prefixed with
-              <code>deploymentPath</code> — into <code>critical-assets.json</code>
+              <code>deploymentPath</code> — into
+              <code>critical-assets.json</code>
               and into the generated worker. It also stamps
               <code>build-timestamp.txt</code> and injects the
-              <a href="#bootstrap">bootstrap script</a> into <code>index.html</code>.
+              <a href="#bootstrap">bootstrap script</a> into
+              <code>index.html</code>.
             </li>
             <li>
               <strong>The worker</strong> serves SPA routes network-first from a
               dedicated index cache, assets cache-first, and
-              <code>dataGroups</code> URLs cache-first into named caches. It also
-              understands a diagnostic header: a request carrying
-              <code>X-Cache-Only: true</code> is answered from the cache or failed
-              — never sent to the network.
+              <code>dataGroups</code> URLs cache-first into named caches. It
+              also understands a diagnostic header: a request carrying
+              <code>X-Cache-Only: true</code> is answered from the cache or
+              failed — never sent to the network.
             </li>
             <li>
-              <strong>The tracker</strong> uses that header to ask, asset by
-              asset, "is this cached yet?". Whatever is missing gets fetched
-              (which makes the worker cache it), re-checked on an interval,
-              paused while offline, resumed on reconnect — until everything
-              critical is confirmed. Lazy assets do the same in the background.
+              <strong>The tracker</strong> asks the worker "which of these are
+              cached yet?" — in one message for a long list, asset by asset with
+              that header otherwise. Whatever is missing gets fetched (which
+              makes the worker cache it), re-checked on an interval, paused
+              while offline, resumed on reconnect — until everything critical is
+              confirmed. Lazy assets do the same in the background.
             </li>
           </ol>
         </section>
@@ -1130,7 +1205,12 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
           </p>
 
           <h3 id="config-reference">
-            Every field<a class="anchor" href="#config-reference" aria-label="Link to Every field">#</a>
+            Every field<a
+              class="anchor"
+              href="#config-reference"
+              aria-label="Link to Every field"
+              >#</a
+            >
           </h3>
           <div class="opts">
             <div class="opt">
@@ -1139,8 +1219,8 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
               </div>
               <div class="opt-body">
                 <p>
-                  The built app's directory, e.g. <code>"/dist"</code>. Everything
-                  the CLI generates lands here.
+                  The built app's directory, e.g. <code>"/dist"</code>.
+                  Everything the CLI generates lands here.
                 </p>
               </div>
             </div>
@@ -1150,8 +1230,8 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
               </div>
               <div class="opt-body">
                 <p>
-                  The app's name, shown at install time — <code>name</code> of the
-                  generated <a href="#manifest">manifest</a>.
+                  The app's name, shown at install time — <code>name</code> of
+                  the generated <a href="#manifest">manifest</a>.
                 </p>
               </div>
             </div>
@@ -1160,12 +1240,17 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
                 shortName<span class="opt-type">string · default: name</span>
               </div>
               <div class="opt-body">
-                <p><code>short_name</code> of the manifest — the homescreen label.</p>
+                <p>
+                  <code>short_name</code> of the manifest — the homescreen
+                  label.
+                </p>
               </div>
             </div>
             <div class="opt">
               <div class="opt-name">
-                themeColor<span class="opt-type">string · default "#ffffff"</span>
+                themeColor<span class="opt-type"
+                  >string · default "#ffffff"</span
+                >
               </div>
               <div class="opt-body">
                 <p><code>theme_color</code> of the manifest.</p>
@@ -1173,7 +1258,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                backgroundColor<span class="opt-type">string · default "#ffffff"</span>
+                backgroundColor<span class="opt-type"
+                  >string · default "#ffffff"</span
+                >
               </div>
               <div class="opt-body">
                 <p><code>background_color</code> of the manifest.</p>
@@ -1181,7 +1268,10 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                display<span class="opt-type">"standalone" | "fullscreen" | "minimal-ui" | "browser" · default "standalone"</span>
+                display<span class="opt-type"
+                  >"standalone" | "fullscreen" | "minimal-ui" | "browser" ·
+                  default "standalone"</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1196,7 +1286,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                icons<span class="opt-type">{ src, sizes, type?, purpose? }[] · default []</span>
+                icons<span class="opt-type"
+                  >{ src, sizes, type?, purpose? }[] · default []</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1224,7 +1316,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                index<span class="opt-type">string · default "/index.html"</span>
+                index<span class="opt-type"
+                  >string · default "/index.html"</span
+                >
               </div>
               <div class="opt-body">
                 <p>The built HTML entry inside <code>buildPath</code>.</p>
@@ -1232,7 +1326,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                spaRoutesPaths<span class="opt-type">string[] · default ["page"]</span>
+                spaRoutesPaths<span class="opt-type"
+                  >string[] · default ["page"]</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1246,7 +1342,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                authHeaderPath<span class="opt-type">string · default "Authorization"</span>
+                authHeaderPath<span class="opt-type"
+                  >string · default "Authorization"</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1258,7 +1356,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                criticalAssets<span class="opt-type">string[] · default []</span>
+                criticalAssets<span class="opt-type"
+                  >string[] · default []</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1269,10 +1369,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
                   (<code>"/images/*.png"</code>, <code>"*-test-*/**.js"</code>),
                   <code>?</code> exactly one character
                   (<code>"/icon-??.png"</code>), and a <code>!</code> prefix
-                  excludes — a file must match at least one plain pattern and
-                  no <code>!</code> pattern
-                  (<code>["**.js", "!**.spec.js"]</code>). Anything else is an
-                  exact path. The matched files become
+                  excludes — a file must match at least one plain pattern and no
+                  <code>!</code> pattern (<code>["**.js", "!**.spec.js"]</code
+                  >). Anything else is an exact path. The matched files become
                   <code>critical-assets.json</code> — the list
                   <code>OfflineTracker</code> verifies.
                 </p>
@@ -1280,7 +1379,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                lazyLoadAssets<span class="opt-type">string[] · default []</span>
+                lazyLoadAssets<span class="opt-type"
+                  >string[] · default []</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1293,7 +1394,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                dataGroups<span class="opt-type">{ name, urls?, patterns?, maxSize? }[] · default []</span>
+                dataGroups<span class="opt-type"
+                  >{ name, urls?, patterns?, maxSize? }[] · default []</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1301,7 +1404,10 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
                   themes, fonts, translations, models. Matched by
                   <code>urls</code> prefixes and/or <code>patterns</code>
                   globs. E.g.
-                  <code>[{ "name": "translations", "urls": ["/translations/"], "maxSize": 1 }]</code>
+                  <code
+                    >[{ "name": "translations", "urls": ["/translations/"],
+                    "maxSize": 1 }]</code
+                  >
                   serves everything under <code>/translations/</code>
                   cache-first from its own capped cache. Every field —
                   <a href="#data-groups">dataGroups</a>.
@@ -1311,15 +1417,20 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
           </div>
 
           <h3 id="data-groups">
-            dataGroups<a class="anchor" href="#data-groups" aria-label="Link to dataGroups">#</a>
+            dataGroups<a
+              class="anchor"
+              href="#data-groups"
+              aria-label="Link to dataGroups"
+              >#</a
+            >
           </h3>
           <p>
             Named runtime caches for data the build does not contain — themes,
             fonts, translations, models. A request belongs to a group — and is
             served cache-first from <code>data-group-&lt;name&gt;</code> — when
             its pathname starts with <em>any</em> of the group's
-            <code>urls</code> prefixes <strong>or</strong> matches <em>any</em>
-            of its <code>patterns</code>.
+            <code>urls</code> prefixes <strong>or</strong> matches
+            <em>any</em> of its <code>patterns</code>.
           </p>
           <div class="opts">
             <div class="opt">
@@ -1332,30 +1443,34 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </div>
             <div class="opt">
               <div class="opt-name">
-                urls<span class="opt-type">string[] · at least one of urls / patterns</span>
+                urls<span class="opt-type"
+                  >string[] · at least one of urls / patterns</span
+                >
               </div>
               <div class="opt-body">
                 <p>
-                  Pathname prefixes, e.g. <code>["/translations/"]</code>. The CLI
-                  prefixes them with <code>deploymentPath</code> at generation
-                  time, so write them deployment-agnostic.
+                  Pathname prefixes, e.g. <code>["/translations/"]</code>. The
+                  CLI prefixes them with <code>deploymentPath</code> at
+                  generation time, so write them deployment-agnostic.
                 </p>
               </div>
             </div>
             <div class="opt">
               <div class="opt-name">
-                patterns<span class="opt-type">string[] · at least one of urls / patterns</span>
+                patterns<span class="opt-type"
+                  >string[] · at least one of urls / patterns</span
+                >
               </div>
               <div class="opt-body">
                 <p>
                   Glob patterns matched against the request pathname — the
                   <em>same language</em> as
-                  <a href="#config-reference"><code>criticalAssets</code></a>:
-                  <code>**</code> across segments, <code>*</code> within one,
+                  <a href="#config-reference"><code>criticalAssets</code></a
+                  >: <code>**</code> across segments, <code>*</code> within one,
                   <code>?</code> a single character, anything else an exact
                   path. Compiled at build time (by the same matcher) and, like
-                  <code>urls</code>, made deployment-aware automatically —
-                  write them deployment-agnostic. A group may combine
+                  <code>urls</code>, made deployment-aware automatically — write
+                  them deployment-agnostic. A group may combine
                   <code>urls</code> and <code>patterns</code>; either list may
                   be omitted as long as the other is non-empty.
                 </p>
@@ -1367,15 +1482,18 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
               </div>
               <div class="opt-body">
                 <p>
-                  Cap on entries in the group's cache; the oldest entry is evicted
-                  first. Useful for versioned resources where only the current one
-                  matters — <code>maxSize: 1</code> keeps exactly the latest.
+                  Cap on entries in the group's cache; the oldest entry is
+                  evicted first. Useful for versioned resources where only the
+                  current one matters — <code>maxSize: 1</code> keeps exactly
+                  the latest.
                 </p>
               </div>
             </div>
           </div>
           <div class="snippet">
-            <div class="snippet-head"><span class="snippet-lang">json</span></div>
+            <div class="snippet-head">
+              <span class="snippet-lang">json</span>
+            </div>
             <pre><code data-lang="json">"dataGroups": [
   { "name": "translations", "urls": ["/translations/"], "maxSize": 1 },
   { "name": "images", "patterns": ["**.webp", "**.avif"] },
@@ -1384,7 +1502,12 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
           </div>
 
           <h3 id="manifest">
-            The generated manifest<a class="anchor" href="#manifest" aria-label="Link to The generated manifest">#</a>
+            The generated manifest<a
+              class="anchor"
+              href="#manifest"
+              aria-label="Link to The generated manifest"
+              >#</a
+            >
           </h3>
           <p>
             Every run generates <code>manifest.webmanifest</code> in the build
@@ -1408,7 +1531,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
             </p>
           </div>
           <div class="snippet">
-            <div class="snippet-head"><span class="snippet-lang">json</span></div>
+            <div class="snippet-head">
+              <span class="snippet-lang">json</span>
+            </div>
             <pre><code data-lang="json">// offline.json (manifest-related fields)
 {
   "name": "Client",
@@ -1448,7 +1573,9 @@ OfflineTracker.whenOfflineReady().then(() =&gt; networkUnsubscribeFn());</code><
         <!-- ─────────────────────────────────────────────────────────── -->
         <section id="cli">
           <h2>
-            The CLI<a class="anchor" href="#cli" aria-label="Link to The CLI">#</a>
+            The CLI<a class="anchor" href="#cli" aria-label="Link to The CLI"
+              >#</a
+            >
           </h2>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">sh</span></div>
@@ -1457,19 +1584,41 @@ offline-postbuild --config ./config/offline.json</code></pre>
           </div>
           <p>Inside <code>buildPath</code>, in order:</p>
           <ol>
-            <li><code>build-timestamp.txt</code> — the build's <code>Date.now()</code>, the new-version detector;</li>
-            <li>collects assets by the config patterns (its own outputs are excluded, so re-runs never precache a stale worker);</li>
-            <li><code>critical-assets.json</code> — the deployment-prefixed critical list;</li>
-            <li><code>manifest.webmanifest</code> — the <a href="#manifest">web app manifest</a>, with <code>scope</code>/<code>start_url</code> derived from <code>deploymentPath</code>;</li>
-            <li><code>sw-min.js</code> — the worker, generated from the template with your config baked in and minified in memory (no intermediate <code>sw.js</code> ever touches the disk);</li>
-            <li>injects the <a href="#bootstrap">bootstrap script</a> and the manifest <code>&lt;link&gt;</code> as the first thing inside <code>&lt;head&gt;</code> of the built index.</li>
+            <li>
+              <code>build-timestamp.txt</code> — the build's
+              <code>Date.now()</code>, the new-version detector;
+            </li>
+            <li>
+              collects assets by the config patterns (its own outputs are
+              excluded, so re-runs never precache a stale worker);
+            </li>
+            <li>
+              <code>critical-assets.json</code> — the deployment-prefixed
+              critical list;
+            </li>
+            <li>
+              <code>manifest.webmanifest</code> — the
+              <a href="#manifest">web app manifest</a>, with
+              <code>scope</code>/<code>start_url</code> derived from
+              <code>deploymentPath</code>;
+            </li>
+            <li>
+              <code>sw-min.js</code> — the worker, generated from the template
+              with your config baked in and minified in memory (no intermediate
+              <code>sw.js</code> ever touches the disk);
+            </li>
+            <li>
+              injects the <a href="#bootstrap">bootstrap script</a> and the
+              manifest <code>&lt;link&gt;</code> as the first thing inside
+              <code>&lt;head&gt;</code> of the built index.
+            </li>
           </ol>
           <div class="note">
             <span class="note-label">Idempotent</span>
             <p>
-              The injected block is fenced with marker comments; a re-run replaces
-              it instead of stacking a second copy. Running the CLI twice produces
-              byte-identical HTML.
+              The injected block is fenced with marker comments; a re-run
+              replaces it instead of stacking a second copy. Running the CLI
+              twice produces byte-identical HTML.
             </p>
           </div>
         </section>
@@ -1484,18 +1633,31 @@ offline-postbuild --config ./config/offline.json</code></pre>
               >#</a
             >
           </h2>
-          <p>The generated <code>sw-min.js</code> routes every fetch by four rules, first match wins:</p>
+          <p>
+            The generated <code>sw-min.js</code> routes every fetch by four
+            rules, first match wins:
+          </p>
           <div class="opts">
             <div class="opt">
               <div class="opt-name">
-                X-Cache-Only requests<span class="opt-type">cache or failure</span>
+                X-Cache-Only requests<span class="opt-type"
+                  >cache or failure</span
+                >
               </div>
               <div class="opt-body">
                 <p>
                   A request carrying <code>X-Cache-Only: true</code> is answered
-                  from the matching cache, or failed without touching the network.
-                  This is the tracker's probe: a failed probe means "not cached
-                  yet", never "server said no".
+                  from the matching cache, or failed without touching the
+                  network. This is the tracker's per-asset probe: a failed probe
+                  means "not cached yet", never "server said no".
+                </p>
+                <p>
+                  Alongside the fetch rules, a <code>message</code> handler
+                  answers <code>offline:cache-diff</code> with the assets
+                  missing from the caches — one <code>cache.keys()</code> per
+                  cache instead of one request per asset. The tracker takes that
+                  path for long lists and falls back to the probes when the
+                  worker comes from a build that predates the handler.
                 </p>
               </div>
             </div>
@@ -1507,8 +1669,8 @@ offline-postbuild --config ./config/offline.json</code></pre>
                 <p>
                   The deployment root, the index pathname and everything under
                   any <code>spaRoutesPaths</code> prefix are served with
-                  <code>index.html</code> — fresh from the network when possible,
-                  from the index cache when not.
+                  <code>index.html</code> — fresh from the network when
+                  possible, from the index cache when not.
                 </p>
               </div>
             </div>
@@ -1518,9 +1680,10 @@ offline-postbuild --config ./config/offline.json</code></pre>
               </div>
               <div class="opt-body">
                 <p>
-                  Every pathname in the generated critical + lazy lists. Cached on
-                  first successful fetch, then served from the cache forever —
-                  a new build's <a href="#bootstrap">timestamp check</a> resets it.
+                  Every pathname in the generated critical + lazy lists. Cached
+                  on first successful fetch, then served from the cache forever
+                  — a new build's
+                  <a href="#bootstrap">timestamp check</a> resets it.
                 </p>
               </div>
             </div>
@@ -1530,8 +1693,8 @@ offline-postbuild --config ./config/offline.json</code></pre>
               </div>
               <div class="opt-body">
                 <p>
-                  Matched by url prefixes and/or glob <code>patterns</code>
-                  into <code>data-group-&lt;name&gt;</code> caches, with
+                  Matched by url prefixes and/or glob <code>patterns</code> into
+                  <code>data-group-&lt;name&gt;</code> caches, with
                   <code>maxSize</code> eviction where configured.
                 </p>
               </div>
@@ -1541,11 +1704,11 @@ offline-postbuild --config ./config/offline.json</code></pre>
             <span class="note-label">Exact-pathname matching</span>
             <p>
               Asset matching compares <code>url.pathname</code> against the
-              generated lists verbatim. Query strings are ignored by the browser's
-              pathname, but a <code>mapAssetUrl</code> that rewrites the
-              <em>pathname</em> would make the tracker request URLs the worker
-              does not recognize as assets — keep mapped pathnames identical to
-              the built files.
+              generated lists verbatim. Query strings are ignored by the
+              browser's pathname, but a <code>mapAssetUrl</code> that rewrites
+              the <em>pathname</em> would make the tracker request URLs the
+              worker does not recognize as assets — keep mapped pathnames
+              identical to the built files.
             </p>
           </div>
         </section>
@@ -1561,17 +1724,17 @@ offline-postbuild --config ./config/offline.json</code></pre>
             >
           </h2>
           <p>
-            Injected by the CLI as the first script in <code>&lt;head&gt;</code>,
-            in plain pre-ES2015 JS, so it runs before any bundle on any browser.
-            Four jobs:
+            Injected by the CLI as the first script in
+            <code>&lt;head&gt;</code>, in plain pre-ES2015 JS, so it runs before
+            any bundle on any browser. Four jobs:
           </p>
           <ol>
             <li>
               <strong>Publish the build config.</strong>
               <code>window.__OFFLINE_CONFIG__ = { deploymentPath }</code> — the
               convention that lets
-              <a href="#api-register"><code>registerServiceWorker()</code></a> work
-              with no arguments, at any moment, in any order.
+              <a href="#api-register"><code>registerServiceWorker()</code></a>
+              work with no arguments, at any moment, in any order.
             </li>
             <li>
               <strong>Fix the worker scope.</strong> A visit to
@@ -1582,8 +1745,8 @@ offline-postbuild --config ./config/offline.json</code></pre>
             <li>
               <strong>Recover from chunk errors.</strong> A
               <code>ChunkLoadError</code> means a lazy chunk was requested that
-              is neither cached nor reachable — the page reloads once, as soon as
-              the connection returns.
+              is neither cached nor reachable — the page reloads once, as soon
+              as the connection returns.
             </li>
             <li>
               <strong>Detect new builds.</strong>
@@ -1608,8 +1771,8 @@ offline-postbuild --config ./config/offline.json</code></pre>
           <p>
             A class used purely through its static members — the constructor is
             private and throws. There is exactly one offline state per app, and
-            the type system (plus a runtime guard) makes an accidental second one
-            impossible.
+            the type system (plus a runtime guard) makes an accidental second
+            one impossible.
           </p>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">ts</span></div>
@@ -1619,6 +1782,7 @@ offline-postbuild --config ./config/offline.json</code></pre>
   static registerServiceWorker(): void;
   static get status(): OfflineStatus;
   static get isOfflineReady(): boolean;
+  static get wasOfflineReadyLastSession(): boolean;
   static subscribe(listener: (isOfflineReady: boolean) =&gt; void): OfflineTrackerUnsubscribe;
   static whenOfflineReady(): Promise&lt;void&gt;;
   static stabilizeCaching(): Promise&lt;void&gt;;
@@ -1628,15 +1792,21 @@ offline-postbuild --config ./config/offline.json</code></pre>
           <div class="note">
             <span class="note-label">Fail-fast contract</span>
             <p>
-              Every stateful member throws before <code>init()</code> — a default
-              value would be a plausible-looking lie about the cache. The two
-              exceptions: <code>registerServiceWorker()</code> is deliberately
-              independent, and <code>destroy()</code> is a safe no-op.
+              Every stateful member throws before <code>init()</code> — a
+              default value would be a plausible-looking lie about the cache.
+              The two exceptions: <code>registerServiceWorker()</code> is
+              deliberately independent, and <code>destroy()</code> is a safe
+              no-op.
             </p>
           </div>
 
           <h3 id="api-init">
-            init(options?)<a class="anchor" href="#api-init" aria-label="Link to init">#</a>
+            init(options?)<a
+              class="anchor"
+              href="#api-init"
+              aria-label="Link to init"
+              >#</a
+            >
           </h3>
           <p>
             Synchronous, returns nothing — it kicks the whole process off and
@@ -1644,9 +1814,8 @@ offline-postbuild --config ./config/offline.json</code></pre>
             <code>NetworkConnection</code> precondition (throws synchronously
             when missing), wires the <code>controllerchange</code> re-track and
             the reconnect auto-stabilization, fetches
-            <code>critical-assets.json</code> through a client-side
-            cache-first bucket
-            (<code>@dmytromykhailiuk/cache-request</code>, bucket
+            <code>critical-assets.json</code> through a client-side cache-first
+            bucket (<code>@dmytromykhailiuk/cache-request</code>, bucket
             <code>offline-critical-assets</code>): the cached copy is served
             when present — no network round-trip per session — and a miss goes
             to the network, HTTP-cache-bypassing, caching the ok response. The
@@ -1656,19 +1825,20 @@ offline-postbuild --config ./config/offline.json</code></pre>
             arrives (the CLI always generates the file, so a 404/5xx is
             transient deploy state; offline stretches are waited out via
             <code>NetworkConnection.continueWhenOnline()</code>) — and starts
-            tracking: probe everything with
-            <code>X-Cache-Only</code>, fetch what's missing (the worker caches
-            it), re-probe on <code>retryDelay</code>, park while offline,
-            resume on reconnect. Critical assets gate readiness directly;
-            <code>additionalLazyLoadAssets</code> load in the background and
-            flip <a href="#api-status"><code>isOfflineReady</code></a> when
-            done.
+            tracking: once a worker controls the page, ask it what is cached
+            (one <code>offline:cache-diff</code> message, or an
+            <code>X-Cache-Only</code> request per asset), fetch what's missing
+            (the worker caches it), re-check on <code>retryDelay</code>, park
+            while offline, resume on reconnect. Critical assets gate readiness
+            directly; <code>additionalLazyLoadAssets</code> load in the
+            background and flip
+            <a href="#api-status"><code>isOfflineReady</code></a> when done.
           </p>
           <p>
             Callable <strong>once</strong> — the configuration it resolves is
             final, and a second call throws. Restart tracking with
-            <a href="#api-reinit"><code>reInit()</code></a>; reconfigure via
-            <code>destroy()</code> + <code>init()</code>.
+            <a href="#api-reinit"><code>reInit()</code></a
+            >; reconfigure via <code>destroy()</code> + <code>init()</code>.
           </p>
           <div class="opts">
             <div class="opt">
@@ -1693,7 +1863,9 @@ offline-postbuild --config ./config/offline.json</code></pre>
             </div>
             <div class="opt">
               <div class="opt-name">
-                modifyRequestHeaders<span class="opt-type">(headers: Headers) =&gt; Headers · default identity</span>
+                modifyRequestHeaders<span class="opt-type"
+                  >(headers: Headers) =&gt; Headers · default identity</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1709,7 +1881,9 @@ offline-postbuild --config ./config/offline.json</code></pre>
             </div>
             <div class="opt">
               <div class="opt-name">
-                mapAssetUrl<span class="opt-type">(url: string) =&gt; string · default identity</span>
+                mapAssetUrl<span class="opt-type"
+                  >(url: string) =&gt; string · default identity</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1721,14 +1895,16 @@ offline-postbuild --config ./config/offline.json</code></pre>
             </div>
             <div class="opt">
               <div class="opt-name">
-                shouldStabilize<span class="opt-type">() =&gt; boolean · default () =&gt; true</span>
+                shouldStabilize<span class="opt-type"
+                  >() =&gt; boolean · default () =&gt; true</span
+                >
               </div>
               <div class="opt-body">
                 <p>
                   Consulted before an automatic
-                  <a href="#api-stabilize"><code>stabilizeCaching()</code></a> run
-                  after a reconnect. Return <code>false</code> to skip it — say,
-                  while the user is mid-upload.
+                  <a href="#api-stabilize"><code>stabilizeCaching()</code></a>
+                  run after a reconnect. Return <code>false</code> to skip it —
+                  say, while the user is mid-upload.
                 </p>
               </div>
             </div>
@@ -1754,7 +1930,9 @@ offline-postbuild --config ./config/offline.json</code></pre>
             </div>
             <div class="opt">
               <div class="opt-name">
-                reconnectSettleDelay<span class="opt-type">number · default 250</span>
+                reconnectSettleDelay<span class="opt-type"
+                  >number · default 250</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1765,20 +1943,24 @@ offline-postbuild --config ./config/offline.json</code></pre>
             </div>
             <div class="opt">
               <div class="opt-name">
-                additionalCriticalAssets<span class="opt-type">string[] · default []</span>
+                additionalCriticalAssets<span class="opt-type"
+                  >string[] · default []</span
+                >
               </div>
               <div class="opt-body">
                 <p>
                   Extra assets that must be cached — on top of
                   <code>critical-assets.json</code> — before the app counts as
-                  ready. Later <code>reInit()</code> calls merge into this
-                  list: every cycle tracks the accumulated, deduplicated union.
+                  ready. Later <code>reInit()</code> calls merge into this list:
+                  every cycle tracks the accumulated, deduplicated union.
                 </p>
               </div>
             </div>
             <div class="opt">
               <div class="opt-name">
-                additionalLazyLoadAssets<span class="opt-type">string[] · default []</span>
+                additionalLazyLoadAssets<span class="opt-type"
+                  >string[] · default []</span
+                >
               </div>
               <div class="opt-body">
                 <p>
@@ -1792,7 +1974,12 @@ offline-postbuild --config ./config/offline.json</code></pre>
           </div>
 
           <h3 id="api-reinit">
-            reInit(options?)<a class="anchor" href="#api-reinit" aria-label="Link to reInit">#</a>
+            reInit(options?)<a
+              class="anchor"
+              href="#api-reinit"
+              aria-label="Link to reInit"
+              >#</a
+            >
           </h3>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">ts</span></div>
@@ -1832,7 +2019,12 @@ OfflineTracker.reInit({
           </ul>
 
           <h3 id="api-register">
-            registerServiceWorker()<a class="anchor" href="#api-register" aria-label="Link to registerServiceWorker">#</a>
+            registerServiceWorker()<a
+              class="anchor"
+              href="#api-register"
+              aria-label="Link to registerServiceWorker"
+              >#</a
+            >
           </h3>
           <p>
             Registers <code>origin + deploymentPath + "/sw-min.js"</code> with
@@ -1852,7 +2044,12 @@ OfflineTracker.reInit({
           </p>
 
           <h3 id="api-status">
-            status &amp; isOfflineReady<a class="anchor" href="#api-status" aria-label="Link to status">#</a>
+            status &amp; isOfflineReady<a
+              class="anchor"
+              href="#api-status"
+              aria-label="Link to status"
+              >#</a
+            >
           </h3>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">ts</span></div>
@@ -1866,9 +2063,68 @@ OfflineTracker.isOfflineReady; // shortcut for status.allAssetsLoaded</code></pr
             <code>isOfflineReady</code> is the single boolean the app usually
             cares about. Both throw before <code>init()</code>.
           </p>
+          <div class="note">
+            <span class="note-label">Readiness needs a controlling worker</span>
+            Every cache answer comes from the service worker, so nothing is
+            reported as cached until one controls the page. Uncontrolled, an
+            <code>X-Cache-Only</code> request is a plain network GET the server
+            answers with <code>200</code> — a full cache over an empty one. On a
+            first-ever visit the status therefore stays all-<code>false</code>
+            until the freshly registered worker activates, claims the page and
+            fires <code>controllerchange</code>, which restarts tracking. A page
+            that stays uncontrolled — <code>registerServiceWorker()</code> never
+            called, or no service worker support — reports <code>false</code>
+            forever and says so once in the console.
+          </div>
+
+          <h3 id="api-hint">
+            wasOfflineReadyLastSession<a
+              class="anchor"
+              href="#api-hint"
+              aria-label="Link to wasOfflineReadyLastSession"
+              >#</a
+            >
+          </h3>
+          <div class="snippet">
+            <div class="snippet-head"><span class="snippet-lang">ts</span></div>
+            <pre><code data-lang="ts">OfflineTracker.init({ disabled: import.meta.env.DEV });
+
+// Paint straight away instead of flashing a spinner on every reload…
+splash.hidden = OfflineTracker.wasOfflineReadyLastSession;
+
+// …then correct it the moment the cache has actually answered.
+OfflineTracker.subscribe((isReady) =&gt; {
+  splash.hidden = isReady;
+});</code></pre>
+          </div>
+          <p>
+            Readiness is remembered in <code>localStorage</code> between
+            sessions and read back once at <code>init()</code>, so the UI has
+            something better than "not ready" to paint in the moment before the
+            first cache check answers. Always <code>false</code> when
+            initialized with <code>disabled: true</code>; throws before
+            <code>init()</code>. The injected bootstrap drops it together with
+            the caches on a new build.
+          </p>
+          <div class="note">
+            <span class="note-label">A hint, never a permission</span>
+            It is deliberately wired into nothing else: it never seeds
+            <code>isOfflineReady</code>, never appears in <code>status</code>,
+            never resolves <code>whenOfflineReady()</code> and never fires
+            <code>subscribe()</code>. The browser can evict Cache Storage on its
+            own — quota pressure, Safari's 7-day rule, a selective "clear cached
+            files" — while <code>localStorage</code> survives, so this flag can
+            read <code>true</code> over an empty cache. Use it to pick the
+            initial UI state; never to decide the app may go offline.
+          </div>
 
           <h3 id="api-subscribe">
-            subscribe(listener)<a class="anchor" href="#api-subscribe" aria-label="Link to subscribe">#</a>
+            subscribe(listener)<a
+              class="anchor"
+              href="#api-subscribe"
+              aria-label="Link to subscribe"
+              >#</a
+            >
           </h3>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">ts</span></div>
@@ -1879,16 +2135,21 @@ unsubscribe(); // detach; calling it again is a no-op</code></pre>
           </div>
           <p>
             Fires on every <em>change</em> of <code>isOfflineReady</code> — in
-            both directions (re-initializing against a wiped cache drops readiness
-            first). The listener is not called on subscription: the current value
-            is already available synchronously. A throwing listener is contained
-            and reported; subscribing or unsubscribing from inside a listener is
-            safe; <code>destroy()</code> drops every subscription without a final
-            call.
+            both directions (re-initializing against a wiped cache drops
+            readiness first). The listener is not called on subscription: the
+            current value is already available synchronously. A throwing
+            listener is contained and reported; subscribing or unsubscribing
+            from inside a listener is safe; <code>destroy()</code> drops every
+            subscription without a final call.
           </p>
 
           <h3 id="api-when-ready">
-            whenOfflineReady()<a class="anchor" href="#api-when-ready" aria-label="Link to whenOfflineReady">#</a>
+            whenOfflineReady()<a
+              class="anchor"
+              href="#api-when-ready"
+              aria-label="Link to whenOfflineReady"
+              >#</a
+            >
           </h3>
           <p>
             Resolves immediately when ready, otherwise on the next transition to
@@ -1897,24 +2158,36 @@ unsubscribe(); // detach; calling it again is a no-op</code></pre>
           </p>
 
           <h3 id="api-stabilize">
-            stabilizeCaching()<a class="anchor" href="#api-stabilize" aria-label="Link to stabilizeCaching">#</a>
+            stabilizeCaching()<a
+              class="anchor"
+              href="#api-stabilize"
+              aria-label="Link to stabilizeCaching"
+              >#</a
+            >
           </h3>
           <p>
-            The repair path. Without a controlling, active worker the cache state
-            is untrustworthy — every cache is deleted and the page reloads to
-            start clean. With a healthy worker, the still-missing assets get one
-            load-and-recheck round, flipping readiness if that closed the gap.
+            The repair path. Without a controlling, active worker the cache
+            state is untrustworthy — every cache is deleted and the page reloads
+            to start clean. With a healthy worker, the still-missing assets get
+            one load-and-recheck round, flipping readiness if that closed the
+            gap.
           </p>
           <p>
             It runs <strong>automatically</strong> after the connection comes
             back while the app is not ready (gated by
             <code>shouldStabilize</code>), and it can be called manually at any
-            time. Before the first tracking cycle populates the missing-asset sets it is a deliberate no-op
-            — an empty "missing" set proves nothing.
+            time. Before the first tracking cycle populates the missing-asset
+            sets it is a deliberate no-op — an empty "missing" set proves
+            nothing.
           </p>
 
           <h3 id="api-destroy">
-            destroy()<a class="anchor" href="#api-destroy" aria-label="Link to destroy">#</a>
+            destroy()<a
+              class="anchor"
+              href="#api-destroy"
+              aria-label="Link to destroy"
+              >#</a
+            >
           </h3>
           <p>
             Undo <code>init()</code>: stop every loop, detach the
@@ -1929,11 +2202,21 @@ unsubscribe(); // detach; calling it again is a no-op</code></pre>
         <!-- ─────────────────────────────────────────────────────────── -->
         <section id="recipes">
           <h2>
-            Recipes<a class="anchor" href="#recipes" aria-label="Link to Recipes">#</a>
+            Recipes<a
+              class="anchor"
+              href="#recipes"
+              aria-label="Link to Recipes"
+              >#</a
+            >
           </h2>
 
           <h3 id="recipe-auth">
-            Auth-protected assets<a class="anchor" href="#recipe-auth" aria-label="Link to Auth-protected assets">#</a>
+            Auth-protected assets<a
+              class="anchor"
+              href="#recipe-auth"
+              aria-label="Link to Auth-protected assets"
+              >#</a
+            >
           </h3>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">ts</span></div>
@@ -1945,12 +2228,18 @@ unsubscribe(); // detach; calling it again is a no-op</code></pre>
 });</code></pre>
           </div>
           <p>
-            The worker forwards the header named by <code>authHeaderPath</code> in
-            <code>offline.json</code> when it fetches on the page's behalf.
+            The worker forwards the header named by
+            <code>authHeaderPath</code> in <code>offline.json</code> when it
+            fetches on the page's behalf.
           </p>
 
           <h3 id="recipe-versioned">
-            Versioned asset paths<a class="anchor" href="#recipe-versioned" aria-label="Link to Versioned asset paths">#</a>
+            Versioned asset paths<a
+              class="anchor"
+              href="#recipe-versioned"
+              aria-label="Link to Versioned asset paths"
+              >#</a
+            >
           </h3>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">ts</span></div>
@@ -1963,7 +2252,12 @@ unsubscribe(); // detach; calling it again is a no-op</code></pre>
           </div>
 
           <h3 id="recipe-routes">
-            Route-scoped stabilization<a class="anchor" href="#recipe-routes" aria-label="Link to Route-scoped stabilization">#</a>
+            Route-scoped stabilization<a
+              class="anchor"
+              href="#recipe-routes"
+              aria-label="Link to Route-scoped stabilization"
+              >#</a
+            >
           </h3>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">ts</span></div>
@@ -1975,7 +2269,12 @@ unsubscribe(); // detach; calling it again is a no-op</code></pre>
           </div>
 
           <h3 id="recipe-data">
-            Assets that arrive with data<a class="anchor" href="#recipe-data" aria-label="Link to Assets that arrive with data">#</a>
+            Assets that arrive with data<a
+              class="anchor"
+              href="#recipe-data"
+              aria-label="Link to Assets that arrive with data"
+              >#</a
+            >
           </h3>
           <div class="snippet">
             <div class="snippet-head"><span class="snippet-lang">ts</span></div>
@@ -1994,7 +2293,12 @@ onTableLoaded((table) =&gt; {
         <!-- ─────────────────────────────────────────────────────────── -->
         <section id="typescript">
           <h2>
-            TypeScript<a class="anchor" href="#typescript" aria-label="Link to TypeScript">#</a>
+            TypeScript<a
+              class="anchor"
+              href="#typescript"
+              aria-label="Link to TypeScript"
+              >#</a
+            >
           </h2>
           <p>
             Everything is typed; the package ships ESM + CJS with
@@ -2004,15 +2308,17 @@ onTableLoaded((table) =&gt; {
             <code>OfflineStatus</code> · <code>OfflineTrackerListener</code> ·
             <code>OfflineTrackerUnsubscribe</code> ·
             <code>OfflineGlobalConfig</code> · <code>OfflineConfig</code> ·
-            <code>OfflineDataGroup</code> · <code>OfflineManifestDisplay</code> ·
+            <code>OfflineDataGroup</code> ·
+            <code>OfflineManifestDisplay</code> ·
             <code>OfflineManifestIcon</code>.
           </p>
           <p>
             <code>OfflineConfig</code> / <code>OfflineDataGroup</code> describe
             <code>offline.json</code> — handy for generating the config from
-            typed build scripts. The <code>window.__OFFLINE_CONFIG__</code>
-            global is declared on <code>Window</code>, so reading it in app code
-            type-checks out of the box.
+            typed build scripts. The
+            <code>window.__OFFLINE_CONFIG__</code> global is declared on
+            <code>Window</code>, so reading it in app code type-checks out of
+            the box.
           </p>
         </section>
 

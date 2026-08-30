@@ -220,6 +220,7 @@ describe("critical-assets.json", () => {
 
   it("keeps retrying a delivered non-ok response until the file appears", async () => {
     const env = await setupEnv();
+    installServiceWorkerMock();
     env.listDeployed = false;
     env.criticalList = ["/main.js"];
     env.cached.add("/main.js");
@@ -288,6 +289,7 @@ describe("critical-assets.json", () => {
 
   it("waits out an offline start and becomes ready once the connection appears", async () => {
     const env = await setupEnv();
+    installServiceWorkerMock();
     // Drop the network after NetworkConnection is up but before init().
     env.networkUp = false;
     window.dispatchEvent(new Event("offline"));
@@ -306,6 +308,7 @@ describe("critical-assets.json", () => {
 describe("destroy()", () => {
   it("resets everything and allows a clean re-init", async () => {
     const env = await setupEnv();
+    installServiceWorkerMock();
     env.criticalList = [];
     initTracker();
     await waitForReady();

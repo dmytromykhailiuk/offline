@@ -10,123 +10,162 @@
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235B4BD6'/%3E%3Cpath d='M16 6v11M10.5 12.5 16 18l5.5-5.5' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 24h14' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5e00'/%3E%3Cpath d='M16 6v11M10.5 12.5 16 18l5.5-5.5' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 24h14' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <style>
       /* ── tokens ──────────────────────────────────────────────────────── */
       :root {
-        --ground: #fbfbfd;
+        --ground: #f7f9ff;
         --surface: #ffffff;
-        --surface-2: #f3f4f8;
-        --code-bg: #f7f7fb;
-        --ink: #14161c;
-        --ink-2: #3a3f4c;
-        --muted: #6b7181;
-        --line: #e3e5ec;
-        --line-2: #edeff4;
-        --accent: #5b4bd6;
-        --accent-2: #4436b8;
-        --accent-soft: #efecfd;
-        --wire: #0e7c7b;
-        --warn: #8a5200;
-        --warn-soft: #fcf3e5;
-        --warn-line: #e8cda0;
-        --danger: #b42318;
-        --danger-soft: #fdf1f0;
-        --danger-line: #f0c8c4;
-        --tok-str: #0e7c7b;
-        --tok-kw: #7a3ea8;
-        --tok-com: #8a90a0;
-        --tok-num: #a34a00;
-        --tok-key: #2b5fcf;
-        --shadow: 0 1px 2px rgba(20, 22, 28, 0.05),
-          0 8px 24px -12px rgba(20, 22, 28, 0.14);
+        --surface-2: #eef1f8;
+        --code-bg: #f7f9ff;
+        --ink: #242424;
+        --ink-2: #363739;
+        --muted: #4a4b4d;
+        --line: #d9dbe0;
+        --line-2: #e6e9f1;
+        --accent: #c23a00;
+        --accent-2: #9c2f00;
+        --accent-soft: #f8edeb;
+        --wire: #3f5c78;
+        --warn: #7a6428;
+        --warn-soft: #f8f4e8;
+        --warn-line: #fae4a2;
+        --danger: #ab2131;
+        --danger-soft: #f6eaf1;
+        --danger-line: #f5d3dc;
+        --scrim: #00000059;
+        --inline-ink: #3f5c78;
+        --inline-bg: #e9eef8;
+        --inline-line: #dde4f0;
+        --code-ink: #2e3440;
+        --tok-kw: #c42222;
+        --tok-str: #1b7431;
+        --tok-num: #1767b8;
+        --tok-com: #666b73;
+        --tok-fn: #7041c8;
+        --tok-type: #0b6b7d;
+        --tok-key: #994700;
+        --tok-tag: #a8286a;
+        --tok-punct: #5a5f69;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.05),
+          0 8px 24px -12px rgba(0, 0, 0, 0.14);
+        --sans: "Inter var", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+        --mono: Menlo, Monaco, Consolas, "Courier New", monospace;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --ground: #0e1014;
-          --surface: #14171d;
-          --surface-2: #191d25;
-          --code-bg: #12151b;
-          --ink: #e9ebf1;
-          --ink-2: #c3c9d6;
-          --muted: #8b93a6;
-          --line: #262b35;
-          --line-2: #1e222b;
-          --accent: #a99bff;
-          --accent-2: #c3b8ff;
-          --accent-soft: #1e1b33;
-          --wire: #4fd1c5;
-          --warn: #e2a85c;
-          --warn-soft: #241c10;
-          --warn-line: #4a3a1e;
-          --danger: #ff9086;
-          --danger-soft: #251413;
-          --danger-line: #4c2622;
-          --tok-str: #5fd3c6;
-          --tok-kw: #c79bf0;
-          --tok-com: #6e7688;
-          --tok-num: #e0a162;
-          --tok-key: #8ab4ff;
+          --ground: #111111;
+          --surface: #191919;
+          --surface-2: #242424;
+          --code-bg: #111111;
+          --ink: #eeeee5;
+          --ink-2: #cdcdc5;
+          --muted: #acaca5;
+          --line: #313131;
+          --line-2: #262626;
+          --accent: #ff7524;
+          --accent-2: #ff9a5c;
+          --accent-soft: #331c0f;
+          --wire: #c9def1;
+          --warn: #fbb451;
+          --warn-soft: #2e2712;
+          --warn-line: #4d3e13;
+          --danger: #f76e85;
+          --danger-soft: #2c1619;
+          --danger-line: #531e24;
+          --scrim: #000000a6;
+          --inline-ink: #c9def1;
+          --inline-bg: #1f1f1f;
+          --inline-line: #2a2a2a;
+          --code-ink: #e5e7eb;
+          --tok-kw: #f47481;
+          --tok-str: #5fc25c;
+          --tok-num: #6fb0fa;
+          --tok-com: #8b949e;
+          --tok-fn: #b799ee;
+          --tok-type: #5cc8d7;
+          --tok-key: #f2a65a;
+          --tok-tag: #f08bb4;
+          --tok-punct: #bbbbbb;
           --shadow: 0 1px 2px rgba(0, 0, 0, 0.4),
             0 8px 24px -12px rgba(0, 0, 0, 0.6);
         }
       }
       :root[data-theme="dark"] {
-        --ground: #0e1014;
-        --surface: #14171d;
-        --surface-2: #191d25;
-        --code-bg: #12151b;
-        --ink: #e9ebf1;
-        --ink-2: #c3c9d6;
-        --muted: #8b93a6;
-        --line: #262b35;
-        --line-2: #1e222b;
-        --accent: #a99bff;
-        --accent-2: #c3b8ff;
-        --accent-soft: #1e1b33;
-        --wire: #4fd1c5;
-        --warn: #e2a85c;
-        --warn-soft: #241c10;
-        --warn-line: #4a3a1e;
-        --danger: #ff9086;
-        --danger-soft: #251413;
-        --danger-line: #4c2622;
-        --tok-str: #5fd3c6;
-        --tok-kw: #c79bf0;
-        --tok-com: #6e7688;
-        --tok-num: #e0a162;
-        --tok-key: #8ab4ff;
+        --ground: #111111;
+        --surface: #191919;
+        --surface-2: #242424;
+        --code-bg: #111111;
+        --ink: #eeeee5;
+        --ink-2: #cdcdc5;
+        --muted: #acaca5;
+        --line: #313131;
+        --line-2: #262626;
+        --accent: #ff7524;
+        --accent-2: #ff9a5c;
+        --accent-soft: #331c0f;
+        --wire: #c9def1;
+        --warn: #fbb451;
+        --warn-soft: #2e2712;
+        --warn-line: #4d3e13;
+        --danger: #f76e85;
+        --danger-soft: #2c1619;
+        --danger-line: #531e24;
+        --scrim: #000000a6;
+        --inline-ink: #c9def1;
+        --inline-bg: #1f1f1f;
+        --inline-line: #2a2a2a;
+        --code-ink: #e5e7eb;
+        --tok-kw: #f47481;
+        --tok-str: #5fc25c;
+        --tok-num: #6fb0fa;
+        --tok-com: #8b949e;
+        --tok-fn: #b799ee;
+        --tok-type: #5cc8d7;
+        --tok-key: #f2a65a;
+        --tok-tag: #f08bb4;
+        --tok-punct: #bbbbbb;
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.4),
           0 8px 24px -12px rgba(0, 0, 0, 0.6);
       }
       :root[data-theme="light"] {
-        --ground: #fbfbfd;
+        --ground: #f7f9ff;
         --surface: #ffffff;
-        --surface-2: #f3f4f8;
-        --code-bg: #f7f7fb;
-        --ink: #14161c;
-        --ink-2: #3a3f4c;
-        --muted: #6b7181;
-        --line: #e3e5ec;
-        --line-2: #edeff4;
-        --accent: #5b4bd6;
-        --accent-2: #4436b8;
-        --accent-soft: #efecfd;
-        --wire: #0e7c7b;
-        --warn: #8a5200;
-        --warn-soft: #fcf3e5;
-        --warn-line: #e8cda0;
-        --danger: #b42318;
-        --danger-soft: #fdf1f0;
-        --danger-line: #f0c8c4;
-        --tok-str: #0e7c7b;
-        --tok-kw: #7a3ea8;
-        --tok-com: #8a90a0;
-        --tok-num: #a34a00;
-        --tok-key: #2b5fcf;
-        --shadow: 0 1px 2px rgba(20, 22, 28, 0.05),
-          0 8px 24px -12px rgba(20, 22, 28, 0.14);
+        --surface-2: #eef1f8;
+        --code-bg: #f7f9ff;
+        --ink: #242424;
+        --ink-2: #363739;
+        --muted: #4a4b4d;
+        --line: #d9dbe0;
+        --line-2: #e6e9f1;
+        --accent: #c23a00;
+        --accent-2: #9c2f00;
+        --accent-soft: #f8edeb;
+        --wire: #3f5c78;
+        --warn: #7a6428;
+        --warn-soft: #f8f4e8;
+        --warn-line: #fae4a2;
+        --danger: #ab2131;
+        --danger-soft: #f6eaf1;
+        --danger-line: #f5d3dc;
+        --scrim: #00000059;
+        --inline-ink: #3f5c78;
+        --inline-bg: #e9eef8;
+        --inline-line: #dde4f0;
+        --code-ink: #2e3440;
+        --tok-kw: #c42222;
+        --tok-str: #1b7431;
+        --tok-num: #1767b8;
+        --tok-com: #666b73;
+        --tok-fn: #7041c8;
+        --tok-type: #0b6b7d;
+        --tok-key: #994700;
+        --tok-tag: #a8286a;
+        --tok-punct: #5a5f69;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.05),
+          0 8px 24px -12px rgba(0, 0, 0, 0.14);
       }
 
       /* ── base ────────────────────────────────────────────────────────── */
@@ -155,10 +194,9 @@
         margin: 0;
         background: var(--ground);
         color: var(--ink);
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
+        font-family: var(--sans);
         font-size: 16px;
-        line-height: 1.65;
+        line-height: 1.7;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -194,14 +232,12 @@
         margin-bottom: 0.35rem;
       }
       .brand-mark {
-        font: 600 0.95rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 600 0.95rem/1 var(--mono);
         color: var(--accent);
         letter-spacing: -0.01em;
       }
       .brand-ver {
-        font: 500 0.7rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 500 0.7rem/1 var(--mono);
         color: var(--muted);
         padding: 0.15rem 0.35rem;
         border: 1px solid var(--line);
@@ -214,8 +250,7 @@
         line-height: 1.5;
       }
       .toc-title {
-        font: 600 0.68rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 600 0.68rem/1 var(--sans);
         text-transform: uppercase;
         letter-spacing: 0.1em;
         color: var(--muted);
@@ -389,8 +424,7 @@
           z-index: 40;
         }
         .mobile-bar .bar-brand {
-          font: 600 0.95rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas,
-            monospace;
+          font: 600 0.95rem/1 var(--mono);
           color: var(--accent);
           letter-spacing: -0.01em;
         }
@@ -422,7 +456,7 @@
           display: block;
           position: fixed;
           inset: 3.4rem 0 0;
-          background: rgba(8, 9, 12, 0.42);
+          background: var(--scrim);
           opacity: 0;
           visibility: hidden;
           transition: opacity 0.18s, visibility 0.18s;
@@ -485,8 +519,7 @@
         margin-bottom: 2.5rem;
       }
       h1 {
-        font-family: ui-serif, Georgia, "Iowan Old Style", "Palatino Linotype",
-          Palatino, serif;
+        font-family: var(--sans);
         font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.1rem);
         line-height: 1.06;
         letter-spacing: -0.022em;
@@ -510,8 +543,7 @@
         margin-top: 1.25rem;
       }
       .pitch span {
-        font: 500 0.74rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 500 0.74rem/1 var(--mono);
         color: var(--wire);
         background: var(--surface-2);
         border: 1px solid var(--line);
@@ -527,7 +559,7 @@
         border-top: 1px solid var(--line-2);
       }
       h2 {
-        font-family: ui-serif, Georgia, "Iowan Old Style", Palatino, serif;
+        font-family: var(--sans);
         font-size: 1.85rem;
         line-height: 1.15;
         letter-spacing: -0.017em;
@@ -543,16 +575,14 @@
         text-wrap: balance;
       }
       h4 {
-        font: 600 0.72rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 600 0.72rem/1 var(--sans);
         text-transform: uppercase;
         letter-spacing: 0.09em;
         color: var(--muted);
         margin: 1.75rem 0 0.55rem;
       }
       .eyebrow {
-        font: 600 0.68rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 600 0.68rem/1 var(--sans);
         text-transform: uppercase;
         letter-spacing: 0.11em;
         color: var(--accent);
@@ -601,8 +631,7 @@
 
       /* inline code */
       code {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
-          "Liberation Mono", monospace;
+        font-family: var(--mono);
         font-size: 0.875em;
       }
       p > code,
@@ -613,11 +642,11 @@
       h2 > code,
       summary > code,
       dt > code {
-        background: var(--surface-2);
-        border: 1px solid var(--line-2);
+        background: var(--inline-bg);
+        border: 1px solid var(--inline-line);
         border-radius: 0.3rem;
         padding: 0.08em 0.34em;
-        color: var(--ink);
+        color: var(--inline-ink);
         white-space: nowrap;
       }
       /* On a phone a long inline token like
@@ -651,17 +680,16 @@
         gap: 1rem;
         padding: 0.45rem 0.8rem;
         border-bottom: 1px solid var(--line-2);
-        background: var(--surface);
+        background: var(--surface-2);
       }
       .snippet-lang {
-        font: 600 0.66rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 600 0.66rem/1 var(--mono);
         text-transform: uppercase;
         letter-spacing: 0.09em;
         color: var(--muted);
       }
       .snippet-note {
-        font: 500 0.72rem/1.3 system-ui, sans-serif;
+        font: 500 0.72rem/1.3 var(--sans);
         color: var(--muted);
         text-align: right;
       }
@@ -673,7 +701,7 @@
         line-height: 1.62;
       }
       .snippet code {
-        color: var(--ink);
+        color: var(--code-ink);
         white-space: pre;
       }
       .tok-str {
@@ -692,6 +720,18 @@
       .tok-key {
         color: var(--tok-key);
       }
+      .tok-fn {
+        color: var(--tok-fn);
+      }
+      .tok-type {
+        color: var(--tok-type);
+      }
+      .tok-tag {
+        color: var(--tok-tag);
+      }
+      .tok-punct {
+        color: var(--tok-punct);
+      }
 
       /* callouts */
       .note {
@@ -706,8 +746,7 @@
         margin-bottom: 0;
       }
       .note-label {
-        font: 600 0.68rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 600 0.68rem/1 var(--sans);
         text-transform: uppercase;
         letter-spacing: 0.09em;
         color: var(--accent);
@@ -752,8 +791,7 @@
         vertical-align: top;
       }
       thead th {
-        font: 600 0.68rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 600 0.68rem/1.4 var(--sans);
         text-transform: uppercase;
         letter-spacing: 0.07em;
         color: var(--muted);
@@ -798,15 +836,13 @@
         }
       }
       .opt-name {
-        font: 600 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 600 0.82rem/1.5 var(--mono);
         color: var(--accent);
         word-break: break-word;
       }
       .opt-type {
         display: block;
-        font: 400 0.74rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
+        font: 400 0.74rem/1.45 var(--mono);
         color: var(--muted);
         margin-top: 0.15rem;
         white-space: normal;
@@ -2424,40 +2460,549 @@ onTableLoaded((table) =&gt; {
         });
 
         /* ── syntax highlighting ──────────────────────────────────────── */
-        var KEYWORDS = new Set([
-          "const",
-          "let",
-          "var",
-          "function",
-          "return",
-          "import",
-          "export",
-          "from",
-          "type",
-          "interface",
-          "extends",
-          "implements",
-          "new",
-          "class",
-          "if",
-          "else",
-          "for",
-          "of",
-          "in",
-          "await",
-          "async",
-          "true",
-          "false",
-          "null",
-          "undefined",
-          "as",
-          "typeof",
-          "default",
-          "this",
-          "void",
-        ]);
-        var PATTERN =
-          /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)/g;
+        function words(list) {
+          return new Set(list.split(" "));
+        }
+
+        var LITERALS = words("true false null undefined NaN Infinity nil");
+        var PRIMITIVES = words(
+          "string number boolean bigint symbol object any unknown never void"
+        );
+        var GLOBAL_CLASSES = words("JSON URL");
+        var KEYWORDS = words(
+          "const let var function return import export extends implements new " +
+            "class interface if else for in while do switch case break continue " +
+            "try catch finally throw await async yield delete typeof instanceof " +
+            "default this super void constructor debugger with"
+        );
+        var CONTEXTUAL = words(
+          "type from of as is get set enum keyof readonly declare satisfies " +
+            "infer static private public protected abstract namespace module " +
+            "asserts override accessor unique global"
+        );
+        var NATIVE_KEYWORDS = {
+          kotlin: words(
+            "package import class interface object fun val var private public " +
+              "protected internal override open abstract final sealed data enum " +
+              "companion inline suspend lateinit const vararg operator init " +
+              "constructor by if else when for while do return break continue " +
+              "try catch finally throw in is as this super typealias where"
+          ),
+          swift: words(
+            "import class struct enum protocol extension func let var private " +
+              "fileprivate public internal open final static override mutating " +
+              "lazy weak unowned init deinit subscript associatedtype typealias " +
+              "if else guard switch case default for while repeat do return " +
+              "break continue fallthrough defer try catch throw throws rethrows " +
+              "async await in is as self super where some any inout"
+          ),
+        };
+        var SHELL_KEYWORDS = words("if then else elif fi for while until do done");
+        var TYPE_LEADERS = words(
+          "new class interface type enum extends implements as is keyof " +
+            "satisfies infer instanceof struct protocol extension"
+        );
+        var MODIFIERS = words(
+          "readonly static private public protected abstract declare override " +
+            "accessor"
+        );
+        var OPERAND_KEYWORDS = words("this super self");
+
+        var SPACE = /\s+/y;
+        var COMMENT = /\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/y;
+        var STRING = /"(?:\\[\s\S]|[^"\\\n])*"|'(?:\\[\s\S]|[^'\\\n])*'/y;
+        var NUMBER =
+          /0[xXbBoO][\da-fA-F_]+n?|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?[nfL]?(?![\w$])/y;
+        var WORD = /#?[A-Za-z_$][\w$]*/y;
+        var REGEX =
+          /\/(?![*\/])(?:\\[^\n]|\[(?:\\[^\n]|[^\]\\\n])*\]|[^\/\\[\n])+\/[a-z]*/y;
+        var PUNCT = /=>|\?\.(?!\d)|\.\.\.|[-+*\/%=<>!&|^~?:;,.(){}\[\]@\\]/y;
+        var GENERIC_ARROW =
+          /<(?:const\s+)?(?:[A-Za-z_$][\w$]*\s*(?:,|extends\b)|[A-Z]>\s*\()/y;
+        var TAG_START = /<(?=[A-Za-z_$>])/y;
+        var TAG_NAME = /[A-Za-z_$][\w$.:-]*/y;
+        var ATTRIBUTE = /[A-Za-z_$][\w$:-]*/y;
+        var ATTRIBUTE_VALUE = /"[^"]*"|'[^']*'/y;
+
+        function tokenize(code, options) {
+          var tokens = [];
+          var pos = 0;
+          var last = null;
+
+          function match(pattern) {
+            pattern.lastIndex = pos;
+            var found = pattern.exec(code);
+            return found ? found[0] : "";
+          }
+          function push(kind, text) {
+            var token = { kind: kind, text: text, at: pos };
+            tokens.push(token);
+            pos += text.length;
+            if (kind !== "space" && kind !== "com") last = token;
+          }
+          function take(kind, pattern) {
+            var text = match(pattern);
+            if (text) push(kind, text);
+            return text;
+          }
+          function expectsOperand() {
+            if (!last) return true;
+            if (last.kind === "id") {
+              return (
+                KEYWORDS.has(last.text) &&
+                !OPERAND_KEYWORDS.has(last.text) &&
+                code.charAt(last.at - 1) !== "."
+              );
+            }
+            if (last.kind === "punct") return !/^[)\]}]$/.test(last.text);
+            return last.kind === "tag-end";
+          }
+          function startsLine() {
+            return /(?:^|\n)[ \t]*$/.test(code.slice(0, pos));
+          }
+          function startsElement() {
+            return (
+              options.jsx &&
+              match(TAG_START) &&
+              !match(GENERIC_ARROW) &&
+              (expectsOperand() || (last.text === "}" && startsLine()))
+            );
+          }
+
+          function readTemplate() {
+            var start = pos;
+            var end = pos + 1;
+            function flush() {
+              pos = start;
+              if (end > start) push("str", code.slice(start, end));
+            }
+            while (end < code.length) {
+              var char = code.charAt(end);
+              if (char === "\\") {
+                end = Math.min(end + 2, code.length);
+              } else if (char === "`") {
+                end += 1;
+                break;
+              } else if (char === "$" && code.charAt(end + 1) === "{") {
+                flush();
+                push("punct", "${");
+                readCode("}");
+                if (pos < code.length) push("punct", "}");
+                start = end = pos;
+              } else {
+                end += 1;
+              }
+            }
+            flush();
+          }
+
+          function readBraces() {
+            push("punct", "{");
+            readCode("}");
+            if (pos < code.length) push("punct", "}");
+          }
+
+          function readTypeArguments() {
+            var depth = 0;
+            do {
+              var char = code.charAt(pos);
+              if (char === "<") depth += 1;
+              if (char === ">") depth -= 1;
+              if (!readToken()) return;
+            } while (depth > 0 && pos < code.length);
+          }
+
+          function readName() {
+            var name = match(TAG_NAME);
+            if (name) push(/^[A-Z]|\./.test(name) ? "type" : "tag", name);
+          }
+
+          function readElement() {
+            push("tag-punct", "<");
+            readName();
+            if (code.charAt(pos) === "<") readTypeArguments();
+            while (pos < code.length) {
+              if (take("space", SPACE) || take("com", COMMENT)) continue;
+              if (code.startsWith("/>", pos)) {
+                push("tag-end", "/>");
+                return;
+              }
+              var char = code.charAt(pos);
+              if (char === ">") {
+                push("tag-punct", ">");
+                readChildren();
+                return;
+              }
+              if (char === "{") readBraces();
+              else if (char === "=") push("tag-punct", "=");
+              else if (char === "<" && startsElement()) readElement();
+              else if (
+                !take("str", ATTRIBUTE_VALUE) &&
+                !take("key", ATTRIBUTE)
+              ) {
+                push("plain", char);
+              }
+            }
+          }
+
+          function readChildren() {
+            while (pos < code.length) {
+              if (code.startsWith("</", pos)) {
+                push("tag-punct", "</");
+                readName();
+                take("space", SPACE);
+                if (code.charAt(pos) === ">") push("tag-end", ">");
+                return;
+              }
+              if (match(TAG_START)) readElement();
+              else if (code.charAt(pos) === "{") readBraces();
+              else push("plain", match(/<?[^<{]*/y));
+            }
+          }
+
+          function readToken() {
+            if (take("space", SPACE) || take("com", COMMENT)) return true;
+            if (options.script) {
+              if (code.charAt(pos) === "`") {
+                readTemplate();
+                return true;
+              }
+              if (startsElement()) {
+                readElement();
+                return true;
+              }
+              if (expectsOperand() && take("str", REGEX)) return true;
+            }
+            if (
+              take("str", STRING) ||
+              take("num", NUMBER) ||
+              take("id", WORD) ||
+              take("punct", PUNCT)
+            ) {
+              return true;
+            }
+            if (pos >= code.length) return false;
+            push("plain", code.charAt(pos));
+            return true;
+          }
+
+          function readCode(closing) {
+            var depth = 0;
+            while (pos < code.length) {
+              var char = code.charAt(pos);
+              if (closing && char === closing && depth === 0) return;
+              if (char === "{") depth += 1;
+              if (char === "}") depth -= 1;
+              readToken();
+            }
+          }
+
+          readCode("");
+          return tokens;
+        }
+
+        var PAIRS = { "(": ")", "[": "]", "{": "}", "${": "}" };
+
+        function classify(tokens, code, native) {
+          var list = tokens.filter(function (token) {
+            return token.kind !== "space" && token.kind !== "com";
+          });
+          var open = [];
+          var brackets = [];
+          list.forEach(function (token, i) {
+            token.scope = open.length ? list[open[open.length - 1]].text : "";
+            if (token.kind !== "punct") return;
+            if (PAIRS[token.text]) {
+              open.push(i);
+            } else if (
+              open.length &&
+              PAIRS[list[open[open.length - 1]].text] === token.text
+            ) {
+              brackets[open.pop()] = i;
+            }
+          });
+
+          function textAt(i) {
+            var token = list[i];
+            return token && token.kind !== "str" ? token.text : "";
+          }
+          function touches(i) {
+            return (
+              !!list[i + 1] &&
+              list[i].at + list[i].text.length === list[i + 1].at
+            );
+          }
+          function skipAngles(i) {
+            var depth = 0;
+            for (; i < list.length; i++) {
+              var text = textAt(i);
+              if (text === "<") depth += 1;
+              else if (text === ">") depth -= 1;
+              else if (PAIRS[text]) {
+                if (!brackets[i]) return -1;
+                i = brackets[i];
+              } else if (/^[;)\]}]$/.test(text)) return -1;
+              if (depth === 0) return i + 1;
+            }
+            return -1;
+          }
+          function isCall(i) {
+            var next = i + 1;
+            if (textAt(next) === "?." || (textAt(next) === "!" && touches(i))) {
+              next += 1;
+            } else if (textAt(next) === "?" && touches(i) && touches(next)) {
+              next += 1;
+            }
+            if (textAt(next) === "<" && touches(next - 1)) {
+              next = skipAngles(next);
+            }
+            return textAt(next) === "(";
+          }
+          function isFunctionValue(i) {
+            if (textAt(i) !== "=") return false;
+            i += 1;
+            if (textAt(i) === "async") i += 1;
+            if (textAt(i) === "function") return true;
+            if (textAt(i) === "<") i = skipAngles(i);
+            if (textAt(i) === "(") {
+              var after = textAt((brackets[i] || list.length) + 1);
+              return after === "=>" || after === ":";
+            }
+            return !!list[i] && list[i].kind === "id" && textAt(i + 1) === "=>";
+          }
+          function opensMember(i) {
+            var before = list[i - 1];
+            if (!before) return true;
+            if (before.kind === "id" && MODIFIERS.has(before.text)) return true;
+            if (/^[{,;]$/.test(textAt(i - 1))) return true;
+            return (
+              (before.kind !== "punct" || /^[)\]}>]$/.test(before.text)) &&
+              /\n\s*$/.test(code.slice(0, list[i].at))
+            );
+          }
+          function isKey(i) {
+            var next = textAt(i + 1);
+            if (next === "?" && touches(i)) next = textAt(i + 2);
+            return next === ":" && !/^[(\[]$/.test(list[i].scope);
+          }
+          function isMethodSignature(i) {
+            return (
+              textAt(i + 1) === "(" &&
+              list[i].scope === "{" &&
+              textAt((brackets[i + 1] || list.length) + 1) === ":"
+            );
+          }
+          function isContextualKeyword(i) {
+            var word = list[i].text;
+            var before = list[i - 1];
+            var after = list[i + 1];
+            if (!after) return false;
+            if (word === "from") return after.kind === "str";
+            var next = textAt(i + 1);
+            var afterOperand =
+              !!before &&
+              (before.kind !== "punct" || /^[)\]}*>]$/.test(before.text));
+            if (/^(?:as|is|of|satisfies)$/.test(word)) {
+              return (
+                afterOperand &&
+                (after.kind !== "punct" || /^(?:[({\[<]|\.\.\.)$/.test(next))
+              );
+            }
+            if (
+              word !== "enum" &&
+              /^(?:const|let|var|function)$/.test(textAt(i - 1))
+            ) {
+              return false;
+            }
+            if (word === "type" && /^(?:import|export)$/.test(textAt(i - 1))) {
+              return after.kind === "id" || /^[{*]$/.test(next);
+            }
+            if (word === "keyof") {
+              return after.kind === "id" || /^[({]$/.test(next);
+            }
+            if (word === "readonly" && next === "[") return true;
+            if (after.kind !== "id") return false;
+            return !/\n/.test(code.slice(list[i].at, after.at));
+          }
+          function isVoidOperator(i) {
+            var after = list[i + 1];
+            return (
+              !!after &&
+              after.kind === "id" &&
+              !/^[:|]$/.test(textAt(i - 1)) &&
+              !/\n/.test(code.slice(list[i].at, after.at))
+            );
+          }
+          function isType(i) {
+            var word = list[i].text;
+            var before = textAt(i - 1);
+            if (TYPE_LEADERS.has(before) && textAt(i - 2) !== "*") return true;
+            if (!/^[A-Z]/.test(word)) return false;
+            return (
+              word.length === 1 ||
+              /[a-z]/.test(word) ||
+              GLOBAL_CLASSES.has(word)
+            );
+          }
+
+          function kindOf(i) {
+            var word = list[i].text;
+            var before = textAt(i - 1);
+            var next = textAt(i + 1);
+            var keywords = native || KEYWORDS;
+
+            if (before === "." || before === "?.") {
+              return isCall(i) ? "fn" : "key";
+            }
+            if (before === "@") return "fn";
+            if (
+              isKey(i) &&
+              opensMember(i) &&
+              (word !== "default" || /^[{,]$/.test(before))
+            ) {
+              return "key";
+            }
+            if (LITERALS.has(word)) return "num";
+            if (!native) {
+              if (word === "void") return isVoidOperator(i) ? "kw" : "type";
+              if (CONTEXTUAL.has(word) && isContextualKeyword(i)) return "kw";
+              if (PRIMITIVES.has(word) && !isCall(i)) {
+                var shorthand =
+                  list[i].scope === "{" &&
+                  /^[{,]$/.test(before) &&
+                  /^[,}=]$/.test(next);
+                var declared = /^(?:const|let|var)$/.test(before);
+                return shorthand || declared || next === "=" || next === ":"
+                  ? "plain"
+                  : "type";
+              }
+            }
+            if (
+              !native &&
+              word !== "default" &&
+              list[i].scope === "{" &&
+              /^[{,]$/.test(before) &&
+              /^[,}]$/.test(next)
+            ) {
+              return isType(i) ? "type" : "plain";
+            }
+            if (keywords.has(word)) {
+              return !native &&
+                word !== "constructor" &&
+                before !== "case" &&
+                opensMember(i) &&
+                isMethodSignature(i)
+                ? "fn"
+                : "kw";
+            }
+            if (isCall(i)) {
+              return isType(i) && (native || TYPE_LEADERS.has(before))
+                ? "type"
+                : "fn";
+            }
+            if (isType(i)) {
+              return isFunctionValue(i + 1) ? "fn" : "type";
+            }
+            return isFunctionValue(i + 1) ? "fn" : "plain";
+          }
+
+          list.forEach(function (token, i) {
+            if (token.kind === "id") token.result = kindOf(i);
+          });
+        }
+
+        function highlightCode(code, lang) {
+          var native = NATIVE_KEYWORDS[lang];
+          var tokens = tokenize(code, {
+            script: !native,
+            jsx: !native && (lang !== "ts" || /<\/|\/>/.test(code)),
+          });
+          classify(tokens, code, native);
+          return tokens.map(function (token) {
+            return [token.result || token.kind, token.text];
+          });
+        }
+
+        function highlightJson(code) {
+          var pattern =
+            /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*")(?=(\s*:)?)|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b)|([{}\[\],:])|[\s\S]/g;
+          var parts = [];
+          var m;
+          while ((m = pattern.exec(code)) !== null) {
+            var kind = "plain";
+            if (m[1]) kind = "com";
+            else if (m[2]) kind = m[3] ? "key" : "str";
+            else if (m[4]) kind = "num";
+            else if (m[5]) kind = "punct";
+            parts.push([kind, m[0]]);
+          }
+          return parts;
+        }
+
+        function highlightShell(code) {
+          if (/\{\s*[\w-]+:\s[^{}]*;/.test(code)) return [["plain", code]];
+
+          var pattern =
+            /(\\\n)|(\n)|([^\S\n]+)|(#(?=[\s!]|$)[^\n]*)|("(?:\\[\s\S]|[^"\\])*"|'[^']*')|(&&|\|\||\$\(|[|;()&<>])|((?:\\[^\n]|\$(?!\()|[^\s"'|;()&<>\\$])+)|[\s\S]/g;
+          var parts = [];
+          var expectsCommand = true;
+          var startsWord = true;
+          var m;
+          while ((m = pattern.exec(code)) !== null) {
+            var text = m[0];
+            var kind = "plain";
+            if (m[2]) expectsCommand = true;
+            else if (m[4] && startsWord) kind = "com";
+            else if (m[5]) {
+              kind = "str";
+              expectsCommand = false;
+            } else if (m[6]) {
+              kind = "punct";
+              expectsCommand =
+                /[|;&]|\$\(/.test(text) || (text === "(" && startsWord);
+            } else if (m[7] && startsWord) {
+              if (/^--?[A-Za-z]/.test(text)) {
+                var flag = text.split("=")[0];
+                parts.push(["key", flag]);
+                text = text.slice(flag.length);
+                expectsCommand = false;
+              } else if (expectsCommand && text === "$") {
+                kind = "punct";
+              } else if (expectsCommand && SHELL_KEYWORDS.has(text)) {
+                kind = "kw";
+              } else if (expectsCommand && !/^\w+=/.test(text)) {
+                kind = "fn";
+                expectsCommand = false;
+              }
+            }
+            startsWord = !!(m[1] || m[2] || m[3] || m[6]);
+            parts.push([kind, text]);
+          }
+          return parts;
+        }
+
+        var HIGHLIGHTERS = {
+          ts: highlightCode,
+          tsx: highlightCode,
+          js: highlightCode,
+          kotlin: highlightCode,
+          swift: highlightCode,
+          json: highlightJson,
+          sh: highlightShell,
+        };
+        var TOKEN_CLASSES = {
+          kw: "tok-kw",
+          str: "tok-str",
+          num: "tok-num",
+          com: "tok-com",
+          fn: "tok-fn",
+          type: "tok-type",
+          key: "tok-key",
+          tag: "tok-tag",
+          punct: "tok-punct",
+          "tag-punct": "tok-punct",
+          "tag-end": "tok-punct",
+        };
 
         function esc(s) {
           return s
@@ -2466,47 +3011,29 @@ onTableLoaded((table) =&gt; {
             .replace(/>/g, "&gt;");
         }
 
-        function highlight(code, isJson) {
-          var out = "",
-            last = 0,
-            m;
-          PATTERN.lastIndex = 0;
-          while ((m = PATTERN.exec(code)) !== null) {
-            out += esc(code.slice(last, m.index));
-            if (m[1]) {
-              out += '<span class="tok-com">' + esc(m[1]) + "</span>";
-            } else if (m[2]) {
-              // In JSON, a string immediately followed by ':' is a key.
-              var after = code.slice(PATTERN.lastIndex);
-              var isKey = isJson && /^\s*:/.test(after);
-              out +=
-                '<span class="' +
-                (isKey ? "tok-key" : "tok-str") +
-                '">' +
-                esc(m[2]) +
-                "</span>";
-            } else if (m[3]) {
-              out += '<span class="tok-num">' + esc(m[3]) + "</span>";
-            } else if (m[4] && KEYWORDS.has(m[4])) {
-              out += '<span class="tok-kw">' + esc(m[4]) + "</span>";
-            } else {
-              out += esc(m[0]);
-            }
-            last = PATTERN.lastIndex;
-          }
-          return out + esc(code.slice(last));
+        function render(parts) {
+          return parts
+            .map(function (part) {
+              var name = TOKEN_CLASSES[part[0]];
+              return name && part[1]
+                ? '<span class="' + name + '">' + esc(part[1]) + "</span>"
+                : esc(part[1]);
+            })
+            .join("");
         }
 
-        attempt(function () {
-          Array.prototype.forEach.call(
-            document.querySelectorAll("code[data-lang]"),
-            function (block) {
+        Array.prototype.forEach.call(
+          document.querySelectorAll("code[data-lang]"),
+          function (block) {
+            attempt(function () {
               var lang = block.getAttribute("data-lang");
-              if (lang === "sh") return;
-              block.innerHTML = highlight(block.textContent, lang === "json");
-            }
-          );
-        });
+              if (!Object.prototype.hasOwnProperty.call(HIGHLIGHTERS, lang))
+                return;
+              var code = block.textContent;
+              block.innerHTML = render(HIGHLIGHTERS[lang](code, lang));
+            });
+          }
+        );
 
         /* ── table-of-contents scroll spy ─────────────────────────────── */
         attempt(function () {
